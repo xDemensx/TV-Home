@@ -1,9 +1,9 @@
 {
-  "version": "0.1.0-beta02",
-  "version_code": 2,
+  "version": "0.1.0-beta03",
+  "version_code": 3,
   "package": "org.tvhome.launcher",
   "apk_bytes": 11945440,
-  "apk_sha256": "d15f0dc970b91865d47eb45877bd5a481d2299fcb8cfb315b2e804b4d8fee654",
+  "apk_sha256": "f04fd59360186d2f92c33bc8f16045c65cd352642775d804efe8f073f5445a86",
   "tests": {
     "tests": 293,
     "failures": 0,
@@ -18,69 +18,43 @@
   },
   "status": "public_open_beta",
   "working_name": "TV Home",
-  "public_release_published": true,
   "public_repository": "https://github.com/xDemensx/TV-Home",
-  "public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta02",
-  "public_release_date": "2026-11-29",
+  "public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta03",
+  "release_date": "2026-11-29",
+  "publication_record": "Build metadata recorded before GitHub publication; the release URL is the publication destination. Post-upload checks are separate from this source snapshot.",
   "signer_certificate_sha256": "09b135d967dfcb508ee835be592fea003ddc32d4d9a430e0bb90a4fa2a94d343",
-  "native_target": "Official Android TV 14 ARM64 emulator / API 34 for full screensaver regression; Xiaomi TV Box Gen 3 (MiTV-AFMU0), Android 14 for user-requested in-place installation verification",
-  "physical_TV_install": true,
+  "native_target": "No beta03 native installation or integration run. Previous beta02 screensaver regression: official Android TV 14 ARM64 emulator / API 34; previous beta02 installation: Xiaomi TV Box Gen 3 (MiTV-AFMU0), Android 14.",
+  "physical_TV_install": false,
+  "physical_device_connection": false,
   "release_changes": [
-    "Prevent Android system Dream from replacing the active in-app screensaver by setting FLAG_KEEP_SCREEN_ON on its visible Activity window.",
-    "While built-in saver is enabled, Home holds the screen until its own idle timer; disabling the saver clears the Home flag. Android releases the effect of hidden windows automatically.",
-    "Version code increased to 2; signing chain and application ID retained for updates over beta01.",
-    "Source export derives its archive filename from versionName instead of overwriting the beta01 source archive."
+    "Increase versionName to 0.1.0-beta03 and versionCode to 3 for testing the existing GitHub updater from beta02.",
+    "Application behavior and UI unchanged from beta02; the screensaver conflict fix is retained.",
+    "Package and public signing certificate unchanged; no new permissions or services."
   ],
-  "screensaver_regression": {
-    "image": "Official Android TV 14 ARM64, API 34, isolated read-only AVD",
-    "system_dream_component": "com.android.dreams.basic/.Colors",
-    "system_screen_off_timeout_seconds": 10,
-    "launcher_saver_delay_seconds": 60,
-    "beta01_overlay_reproduced": true,
-    "beta01_overlay_observed_at_seconds": 10,
-    "beta02_auto_saver_started_at_seconds": 62.1,
-    "beta02_own_saver_uninterrupted_observation_seconds": 20.6,
-    "system_dream_did_not_preempt_home": true,
-    "system_dream_did_not_overlay_auto_saver": true,
-    "manual_preview_protected_with_auto_disabled": true,
-    "manual_preview_observation_seconds": 20,
-    "system_dream_allowed_after_disabling_builtin_saver": true,
-    "system_dream_allowed_in_another_foreground_app": true,
-    "explicit_sleep_key_works_while_saver_visible": true,
-    "new_permissions": false,
-    "new_background_service": false,
-    "device_settings_changed_by_app": false,
-    "qa_short_timeouts_applied_only_to_temporary_emulator": true
-  },
-  "physical_device_validation": {
-    "device": "Xiaomi TV Box Gen 3 (MiTV-AFMU0)",
-    "android": "14",
-    "tested_version": "0.1.0-beta02",
-    "version_code": 2,
-    "installed_with_replace_and_data_retention": true,
-    "installed_apk_matches_dist_sha256": true,
-    "old_launcher_retained": true,
-    "home_unchanged": true,
-    "actual_home_component": "org.tvhome.launcher/com.gathin.tvhome.TclHomeActivity",
-    "system_screensaver_settings_modified": false,
-    "scope": "User-requested installation, package version, installed APK digest and unchanged HOME verified. Full short-timeout Dream regression belongs to the emulator; previous detailed media/weather/wallpaper checks belong to beta01."
-  },
   "upgrade_validation": {
     "version_code_increased": true,
     "signature_v2_verified": true,
-    "signer_matches_beta01": true,
-    "in_place_beta01_to_beta02_install_verified": true,
-    "future_github_installer_cycle": "Not separately exercised; update download/parser integrity cases were covered by the beta01 fixture tests."
+    "signer_matches_beta02": true,
+    "package_and_version_verified": true,
+    "beta02_to_beta03_on_physical_TV": "Pending owner test through Settings → Check for updates. Do not install through ADB.",
+    "automatic_install": false
   },
-  "previous_beta_validation": {
-    "version": "0.1.0-beta01",
-    "details": "https://github.com/xDemensx/TV-Home/blob/v0.1.0-beta01/PROJECT_STATUS.json",
-    "scope": "Xiaomi media/settings/weather/wallpapers and real FFT; emulator independent media/VPN fixtures, optional permissions, slow network and deferred commands. Those broad checks were not all repeated for beta02."
-  },
+  "previous_beta_validation": [
+    {
+      "version": "0.1.0-beta02",
+      "details": "https://github.com/xDemensx/TV-Home/blob/v0.1.0-beta02/PROJECT_STATUS.json",
+      "scope": "Full short-timeout Dream regression on official emulator; authorized Xiaomi in-place installation with version, digest and HOME checks. Not repeated for beta03."
+    },
+    {
+      "version": "0.1.0-beta01",
+      "details": "https://github.com/xDemensx/TV-Home/blob/v0.1.0-beta01/PROJECT_STATUS.json",
+      "scope": "Xiaomi media/settings/weather/wallpapers and real FFT; emulator independent media/VPN fixtures, optional permissions, slow network and deferred commands. Those broad checks were not all repeated for beta02."
+    }
+  ],
   "known_limitations": [
+    "Native beta03 integration and the beta02 to beta03 update via the TV settings have not yet been exercised; the owner will test the latter.",
     "HOME selection depends on firmware; the app does not disable other launchers or change HOME priority.",
-    "Full timed screensaver regression verified on the official emulator; physical Xiaomi installation verified without changing its power/saver settings.",
     "Interface mainly Russian; media support depends on provider Android sessions; all devices and media apps are not certified.",
-    "Full offline network, physical audio output quality and a future published update installation were not separately measured."
+    "Full offline network and physical audio output quality were not separately measured."
   ]
 }

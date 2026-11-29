@@ -6,6 +6,8 @@ Use this repository's `launcher` directory for builds. Release signing comes onl
 
 Use an isolated Android TV emulator for routine installation and integration tests. Do not install this public edition onto the owner's physical televisions as a routine build step. Physical-device work requires a user request for that device. Never operate on Xiaomi when working on the owner's TCL.
 
+For beta03, leave installation on the owner's TV to the owner so they can test Settings → Check for updates. Do not install that version through ADB or another direct method unless the owner explicitly changes this instruction. The earlier beta02 installation authorization does not carry over to beta03.
+
 The public APK contains a small CC0 static wallpaper set. GitHub images are downloaded only from user-configured public repositories and only on selection. Keep downloads bounded and preserve independent Home/screensaver selections. Do not bundle or rehost Apple/macOS or Harry/Hogwarts assets from the personal edition.
 
 The mini-player uses the selected Android media source rather than a fixed music app. Changing a source must invalidate controllers, covers and asynchronous work belonging to the old source. Never start playback merely because Home resumes.
