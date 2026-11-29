@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="public_app_name">TV Home</string>
+    <string name="public_dream_name">TV Home · часы и погода</string>
+    <string name="public_media_access_name">TV Home · управление музыкой</string>
+</resources>
