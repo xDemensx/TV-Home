@@ -1,0 +1,152 @@
+[
+  {
+    "pack": "lawnicons",
+    "slug": "youtube",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/youtube.svg",
+    "sourcePath": "svgs/youtube.svg",
+    "asset": "icon-packs/lawnicons/youtube.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "spotify",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/spotify.svg",
+    "sourcePath": "svgs/spotify.svg",
+    "asset": "icon-packs/lawnicons/spotify.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "kinopoisk",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/kinopoisk.svg",
+    "sourcePath": "svgs/kinopoisk.svg",
+    "asset": "icon-packs/lawnicons/kinopoisk.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "torrserve",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/torrserve_matrix.svg",
+    "sourcePath": "svgs/torrserve_matrix.svg",
+    "asset": "icon-packs/lawnicons/torrserve.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "byedpi",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/byedpi.svg",
+    "sourcePath": "svgs/byedpi.svg",
+    "asset": "icon-packs/lawnicons/byedpi.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "play_store",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/google_play_store.svg",
+    "sourcePath": "svgs/google_play_store.svg",
+    "asset": "icon-packs/lawnicons/play_store.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "netflix",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/netflix.svg",
+    "sourcePath": "svgs/netflix.svg",
+    "asset": "icon-packs/lawnicons/netflix.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "prime_video",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/amazon_prime_video.svg",
+    "sourcePath": "svgs/amazon_prime_video.svg",
+    "asset": "icon-packs/lawnicons/prime_video.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "vlc",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/vlc.svg",
+    "sourcePath": "svgs/vlc.svg",
+    "asset": "icon-packs/lawnicons/vlc.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "twitch",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/twitch.svg",
+    "sourcePath": "svgs/twitch.svg",
+    "asset": "icon-packs/lawnicons/twitch.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "localsend",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/localsend.svg",
+    "sourcePath": "svgs/localsend.svg",
+    "asset": "icon-packs/lawnicons/localsend.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "tivimate",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/tivimate.svg",
+    "sourcePath": "svgs/tivimate.svg",
+    "asset": "icon-packs/lawnicons/tivimate.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "start",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/start.svg",
+    "sourcePath": "svgs/start.svg",
+    "asset": "icon-packs/lawnicons/start.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "filecommander",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/file_commander_manager_and_vault.svg",
+    "sourcePath": "svgs/file_commander_manager_and_vault.svg",
+    "asset": "icon-packs/lawnicons/filecommander.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  },
+  {
+    "pack": "lawnicons",
+    "slug": "apkmirror",
+    "repository": "LawnchairLauncher/lawnicons",
+    "commit": "c241157a3a92ef8aba98c910e61247d2aa30b70f",
+    "requestedPath": "svgs/apkmirror_installer.svg",
+    "sourcePath": "svgs/apkmirror_installer.svg",
+    "asset": "icon-packs/lawnicons/apkmirror.png",
+    "transformation": "SVG rendered to 512px PNG with resvg; artwork unchanged"
+  }
+]
