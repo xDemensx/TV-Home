@@ -1,0 +1,6 @@
+Lawnicons — Lawnchair team and contributors.
+Source: https://github.com/LawnchairLauncher/lawnicons
+License: Apache-2.0; see lawnicons/LICENSE and SOURCE.txt for the pinned commit.
+Included SVG artwork rendered to512px PNG; tinted off-white by the launcher.
+Missing app artwork uses the installed app original icon.
+No other downloaded icon collection is distributed in this beta.
