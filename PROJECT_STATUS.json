@@ -1,0 +1,150 @@
+{
+  "version": "0.1.0-beta01",
+  "version_code": 1,
+  "package": "org.tvhome.launcher",
+  "apk_bytes": 11945440,
+  "apk_sha256": "9fc0466195d8e743cf471a07dee4b027242762c0d04f2a1b180a7984656c5ad1",
+  "tests": {
+    "tests": 293,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "build": "PASS",
+  "lintRelease": {
+    "Warning": 109,
+    "Information": 129
+  },
+  "status": "public_open_beta",
+  "working_name": "TV Home",
+  "public_release_published": true,
+  "native_target": "Xiaomi TV Box Gen 3 (MiTV-AFMU0), Android 14 / API 34; original beta also tested on official Android TV 14 ARM64 emulator",
+  "physical_TV_install": true,
+  "validation": {
+    "unit_tests": "293 passed; zero failures/errors/skips",
+    "full_Android_lint": "0 errors, 109 warnings, 129 informational items",
+    "generic_media": "two independent Android MediaSession fixtures; Auto/manual routing, title/art retention, addressed controls",
+    "generic_VPN": "Original emulator: independent VpnService on/off. Current build: generic Android TRANSPORT_VPN indicator only; no settings navigation.",
+    "weather": "Berlin geocoding/disambiguation + weather display through native UI",
+    "wallpaper": "GitHub repository add/list/select/download, independent Home/saver, process restart cache, 1 Kbit/s cold start, clear-cache",
+    "optional_permission": "Emulator: deny, permanent denial, application-settings recovery and foreground grant through Android UI. Xiaomi: denied RECORD_AUDIO identified, grant restored through system UI, moving Home/saver FFT bars verified on real playing media.",
+    "deferred_browser_play": "positive cold Play, cancellation at 1500 ms connect and 2500 ms timeout with token arriving at 5000 ms",
+    "native_test_scope": "Current rebuilt APK tested on Xiaomi MiTV-AFMU0 Android 14. Two-source fixture, independent VPN, slow-network and delayed-browser integration results belong to the original emulator beta."
+  },
+  "known_limitations": [
+    "Default HOME resolution depends on firmware; on tested Android TV14 stock privileged Home still resolves despite saved TV Home role. Actual status shown in setup.",
+    "New interface is mainly Russian. Media support depends on provider Android sessions.",
+    "Physical audio output quality and all-device/provider compatibility were not measured. Current FFT checks use synthetic AudioTrack on emulator and real playing music on Xiaomi. Full offline network was not simulated."
+  ],
+  "signer_certificate_sha256": "09b135d967dfcb508ee835be592fea003ddc32d4d9a430e0bb90a4fa2a94d343",
+  "source_validation": {
+    "unit_tests": {
+      "tests": 293,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lintRelease": {
+      "Warning": 109,
+      "Information": 129
+    },
+    "merged_manifest": "No accessibility service or BIND_ACCESSIBILITY_SERVICE; media access and dream service retained.",
+    "physical_device_test": true,
+    "release_artifacts_updated": true,
+    "source_archive_updated": true
+  },
+  "apk_rebuild": {
+    "status": "complete",
+    "signature_v2_verified": true,
+    "signer_matches_previous_public_beta": true,
+    "remote_assignment_absent_in_packaged_manifest_and_dex": true,
+    "native_retested": true,
+    "media_permission_regression_verified": true,
+    "downloaded_saver_title_verified": true
+  },
+  "release_changes": [
+    "Removed remote-button assignment UI, local assignment dispatch, accessibility services and their configuration.",
+    "Media controls require readable sessions; missing access opens system settings without sending Play; access loss cancels pending browser commands.",
+    "Downloaded screensaver wallpaper title uses its own catalog, including the selected downloaded entry.",
+    "Manual GitHub Releases update check for xDemensx/TV-Home including prereleases, bounded digest-verified APK download, package/version/signer checks and explicit Android installation.",
+    "VPN shield and settings status are non-interactive indicators of Android TRANSPORT_VPN, independent of the provider package.",
+    "Screensaver weather settings contain only the on/off switch; city selection remains in general settings.",
+    "Direct optional visualization permission action in mini-player settings and shared setup flow; Android application-settings recovery after permanent denial.",
+    "Visible-only FFT/effect/session observers, 500 ms release grace, 20 Hz sampling and UI limit, no periodic diagnostic file writes in release.",
+    "Minute-based saver clock and event-based music; unchanged Home labels, artwork and paused progress are not rebound each second.",
+    "Removed the circular background and outer border around the VPN shield; provider-independent tint/status and non-interactive behavior retained."
+  ],
+  "physical_device_validation": {
+    "device": "Xiaomi TV Box Gen 3 (MiTV-AFMU0)",
+    "android": "14",
+    "api": 34,
+    "settings": "D-pad navigation, font change/persistence and restoration; remote-button assignment absent",
+    "media": "Installed Spotify: source selection without autoplay, explicit Play/Pause, paused title/artwork retention, source switch clears old metadata/artwork, Auto restored, cold restart does not resume playback",
+    "media_permission": "Access revoked/granted through Android UI; missing access shows lock and opens settings without starting playback; permission restored",
+    "weather": "Short query validation, live city search with region/country, current weather in Home and screensaver, selected city preserved across process restart",
+    "wallpaper": "Independent built-in Home/saver selections; CC0 GitHub catalog with 12 images; one selected image download; downloaded title and preview; cached preview survives process cold restart with matching background scanlines",
+    "home": "Existing com.gathin.tvhome/.MainActivity retained; restored as actual HOME after visualization tests. Public edition installed separately.",
+    "limitations": [
+      "No real audio-output measurement",
+      "No all-provider or all-device certification",
+      "Full offline network not simulated on physical device",
+      "Notification media access enabled for testing and retained; original Auto mode, fonts and built-in wallpapers restored"
+    ],
+    "installed_apk_matches_dist_sha256": true,
+    "final_foreground": "com.gathin.tvhome/.MainActivity (actual foreground and HOME resolution verified after test)",
+    "current_process_crash_buffer": "No fatal exception found",
+    "prior_qa_apk_sha256": "6b9d4864c9b922eeae1ae5b51a2e497b43561e2e22ec3fb68b978b45c0d2b988",
+    "latest_apk_checks": "VPN shield external circular background/border removed; public APK updated separately; old com.gathin.tvhome/.MainActivity verified as HOME before and after installation. Previous media/weather/FFT validation retained; no functional media changes in this APK."
+  },
+  "update_validation": {
+    "repository": "xDemensx/TV-Home",
+    "mode": "manual settings screen; no Home-resume checks, periodic work or silent installation",
+    "native_empty_releases_and_retry": true,
+    "native_private_apk_provider": true,
+    "network_download_tests": "Mock HTTPS: valid bytes/progress/CDN, corruption, truncation, overlong body, size mismatch, cancellation, forbidden redirects, redirect loop, metadata limit, HTTP errors",
+    "release_policy_tests": "Beta/stable ordering, draft rejection, prerelease inclusion, repository URL, exact APK naming, digest and size, signer set equality",
+    "real_release_download_and_installer": "Not exercised: repository has no published releases; no release was published for this test."
+  },
+  "ui_validation": {
+    "vpn_state_source": "ConnectivityManager networks with TRANSPORT_VPN; no application/package checks",
+    "vpn_tap_does_not_navigate": true,
+    "saver_weather_title_only": true,
+    "saver_weather_preview_off_on": true,
+    "original_weather_state_restored": true,
+    "city_selection": "General settings only; chosen city unchanged",
+    "home_unchanged": true,
+    "vpn_shield_outer_background": false,
+    "vpn_shield_outer_border": false,
+    "vpn_shield_border_change_native_target": "Xiaomi MiTV-AFMU0 Android 14; official Android TV 14 ARM64 emulator, 1920x1080"
+  },
+  "visualization_validation": {
+    "device": "Xiaomi TV Box Gen 3 (MiTV-AFMU0), Android 14 / API 34",
+    "permission_root_cause": "RECORD_AUDIO app-op ignore; permission restored through Android UI to foreground mode",
+    "final_release_home_distinct_bar_frames": 3,
+    "final_release_saver_distinct_bar_frames": 3,
+    "emulator": "Official Android TV 14 ARM64; debug diagnostics and synthetic looping AudioTrack PCM in a separate test APK",
+    "home_and_saver_real_fft": true,
+    "hidden_effect_released": true,
+    "hidden_session_observers_removed": true,
+    "hidden_frame_count_stopped": true,
+    "release_diagnostic_writer_stripped_from_dex": true,
+    "audio_output_quality_measured": false,
+    "all_devices_certified": false,
+    "physical_hidden_effect_absent_from_audioflinger": true
+  },
+  "resource_validation": {
+    "scope": "Lifecycle and redraw audit; native effect/sampling stop verified in emulator. No comparative benchmark or all-device speed guarantee.",
+    "changes": "Visible playing cards only; effect and observers released after 500 ms without consumers; 20 Hz sampling/UI; no release diagnostic writes; saver minute clock and event-driven music; unchanged Home metadata/artwork not rebound.",
+    "physical_saver_pss_kib_snapshot": 106628,
+    "pss_note": "Single foreground snapshot during native QA, not a memory ceiling or a comparative benchmark.",
+    "paused_home_frame_check": {
+      "target": "Android TV 14 ARM64 emulator; debug build; synthetic source paused; unchanged Home",
+      "observation_seconds": 4,
+      "frames_rendered": 0,
+      "autoplay_on_resume": false
+    }
+  },
+  "public_repository": "https://github.com/xDemensx/TV-Home",
+  "public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta01",
+  "public_release_date": "2026-11-29"
+}
