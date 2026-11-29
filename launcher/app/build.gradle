@@ -1,0 +1,69 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.gathin.tvhome'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'org.tvhome.launcher'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0-beta01'
+        buildConfigField 'boolean', 'PUBLIC_EDITION', 'true'
+    }
+
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        publicRelease {
+            def keyPath = System.getenv('TVHOME_KEYSTORE')
+            if (keyPath) storeFile file(keyPath)
+            storePassword System.getenv('TVHOME_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('TVHOME_KEY_ALIAS') ?: 'tvhome'
+            keyPassword System.getenv('TVHOME_KEY_PASSWORD') ?: System.getenv('TVHOME_KEYSTORE_PASSWORD')
+        }
+    }
+    buildTypes {
+        release {
+            // R8 strips and optimises the code (AndroidX included): smaller APK, faster start on a slow TV CPU.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.publicRelease
+        }
+    }
+
+    androidResources {
+        noCompress += ['mp4']
+    }
+
+    packagingOptions {
+        resources {
+            // Kotlin metadata pulled in by AndroidX's dependencies. This launcher is plain Java and never reads it;
+            // leaving it out saves about 14 KB of every install.
+            excludes += ['kotlin/**', 'META-INF/*.version', 'META-INF/*.kotlin_module', 'DebugProbesKt.bin']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.dynamicanimation:dynamicanimation:1.0.0'
+    // Test only (never in the APK): plain JVM tests for the module card validators, src/test.
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// A public release must never silently use a shared debug or personal-TV signing key.
+gradle.taskGraph.whenReady { graph ->
+    if (graph.allTasks.any { it.name in ['assembleRelease', 'packageRelease', 'bundleRelease'] }
+            && (!System.getenv('TVHOME_KEYSTORE') || !System.getenv('TVHOME_KEYSTORE_PASSWORD'))) {
+        throw new GradleException('Set TVHOME_KEYSTORE and TVHOME_KEYSTORE_PASSWORD for your own public release key.')
+    }
+}
