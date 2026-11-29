@@ -2,10 +2,15 @@
 """Export public source, excluding local builds, signing data and release output."""
 from pathlib import Path
 import hashlib
+import re
 import zipfile
 
 root = Path(__file__).resolve().parents[1]
-output = root / "dist" / "TVHome-0.1.0-beta01-source.zip"
+build = (root / "launcher/app/build.gradle").read_text()
+match = re.search(r"versionName\s+['\"]([0-9A-Za-z][0-9A-Za-z._-]*)['\"]", build)
+if not match:
+    raise SystemExit("Cannot determine a safe versionName from launcher/app/build.gradle")
+output = root / "dist" / ("TVHome-" + match.group(1) + "-source.zip")
 excluded_dirs = {".git", ".gradle", "build", "dist", "__pycache__",
                  ".idea", ".vscode", ".agents", ".codex", ".aws", ".ssh",
                  ".android", "captures", "backups", "signing", "secrets", "credentials"}
