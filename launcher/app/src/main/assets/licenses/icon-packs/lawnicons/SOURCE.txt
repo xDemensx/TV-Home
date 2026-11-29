@@ -1,0 +1,3 @@
+Source: https://github.com/LawnchairLauncher/lawnicons
+Pinned commit: c241157a3a92ef8aba98c910e61247d2aa30b70f
+Icons remain independently licensed; see LICENSE and README-upstream.md.
