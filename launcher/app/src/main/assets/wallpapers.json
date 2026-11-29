@@ -1,0 +1,182 @@
+[
+  {
+    "id": "01",
+    "name": "Доломиты",
+    "url": "https://raw.githubusercontent.com/elementary/wallpapers/main/backgrounds/Canazei%20Granite%20Ridges.jpg",
+    "original": [
+      5472,
+      3648
+    ],
+    "width": 3840,
+    "height": 2160,
+    "original_name": "Canazei Granite Ridges",
+    "source_id": "03",
+    "image_asset": "wallpapers/01.webp",
+    "thumb_asset": "wallpaper-thumbs/01.webp",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_page": "https://unsplash.com/photos/yrwpJwDNSHE",
+    "credit": "Source attribution: Canazei Granite Ridges / elementary wallpapers",
+    "transformation": "Cropped to 16:9 and encoded as native 3840x2160 WebP; separate small gallery thumbnail."
+  },
+  {
+    "id": "02",
+    "name": "Японский минимализм",
+    "url": "https://raw.githubusercontent.com/elementary/wallpapers/main/backgrounds/Mr.%20Lee.jpg",
+    "original": [
+      4476,
+      2984
+    ],
+    "width": 3840,
+    "height": 2160,
+    "original_name": "Mr. Lee",
+    "source_id": "06",
+    "image_asset": "wallpapers/02.webp",
+    "thumb_asset": "wallpaper-thumbs/02.webp",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_page": "https://unsplash.com/photos/v7r8kZStqFw",
+    "credit": "Source attribution: Mr. Lee / elementary wallpapers",
+    "transformation": "Cropped to 16:9 and encoded as native 3840x2160 WebP; separate small gallery thumbnail."
+  },
+  {
+    "id": "03",
+    "name": "Пирс на закате",
+    "url": "https://raw.githubusercontent.com/elementary/wallpapers/main/backgrounds/Sunset%20by%20the%20Pier.jpg",
+    "original": [
+      5470,
+      3646
+    ],
+    "width": 3840,
+    "height": 2160,
+    "original_name": "Sunset by the Pier",
+    "source_id": "10",
+    "image_asset": "wallpapers/03.webp",
+    "thumb_asset": "wallpaper-thumbs/03.webp",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_page": "https://unsplash.com/photos/ces8_Bo7bhQ",
+    "credit": "Source attribution: Sunset by the Pier / elementary wallpapers",
+    "transformation": "Cropped to 16:9 and encoded as native 3840x2160 WebP; separate small gallery thumbnail."
+  },
+  {
+    "id": "04",
+    "name": "Гора Рорайма · Landsat",
+    "url": "https://raw.githubusercontent.com/leouieda/landsat-wallpapers/main/wallpapers/roraima.jpg",
+    "original": [
+      3840,
+      2160
+    ],
+    "width": 3840,
+    "height": 2160,
+    "original_name": "Гора Рорайма",
+    "source_id": "13",
+    "image_asset": "wallpapers/04.webp",
+    "thumb_asset": "wallpaper-thumbs/04.webp",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_page": "https://github.com/leouieda/landsat-wallpapers",
+    "credit": "Leonardo Uieda / Landsat wallpapers",
+    "transformation": "Cropped to 16:9 and encoded as native 3840x2160 WebP; separate small gallery thumbnail."
+  },
+  {
+    "id": "05",
+    "name": "Амазонка · Landsat",
+    "url": "https://raw.githubusercontent.com/leouieda/landsat-wallpapers/main/wallpapers/amazon-delta.jpg",
+    "original": [
+      3840,
+      2160
+    ],
+    "width": 3840,
+    "height": 2160,
+    "original_name": "Дельта Амазонки",
+    "source_id": "14",
+    "image_asset": "wallpapers/05.webp",
+    "thumb_asset": "wallpaper-thumbs/05.webp",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_page": "https://github.com/leouieda/landsat-wallpapers",
+    "credit": "Leonardo Uieda / Landsat wallpapers",
+    "transformation": "Cropped to 16:9 and encoded as native 3840x2160 WebP; separate small gallery thumbnail."
+  },
+  {
+    "id": "06",
+    "name": "Долина Пати · Landsat",
+    "url": "https://raw.githubusercontent.com/leouieda/landsat-wallpapers/main/wallpapers/vale-do-pati.jpg",
+    "original": [
+      3840,
+      2160
+    ],
+    "width": 3840,
+    "height": 2160,
+    "original_name": "Долина Пати",
+    "source_id": "15",
+    "image_asset": "wallpapers/06.webp",
+    "thumb_asset": "wallpaper-thumbs/06.webp",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_page": "https://github.com/leouieda/landsat-wallpapers",
+    "credit": "Leonardo Uieda / Landsat wallpapers",
+    "transformation": "Cropped to 16:9 and encoded as native 3840x2160 WebP; separate small gallery thumbnail."
+  },
+  {
+    "id": "07",
+    "name": "Вулкан Вильяррика · Landsat",
+    "url": "https://raw.githubusercontent.com/leouieda/landsat-wallpapers/main/wallpapers/villarrica.jpg",
+    "original": [
+      3840,
+      2160
+    ],
+    "width": 3840,
+    "height": 2160,
+    "original_name": "Вулкан Вильяррика",
+    "source_id": "16",
+    "image_asset": "wallpapers/07.webp",
+    "thumb_asset": "wallpaper-thumbs/07.webp",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_page": "https://github.com/leouieda/landsat-wallpapers",
+    "credit": "Leonardo Uieda / Landsat wallpapers",
+    "transformation": "Cropped to 16:9 and encoded as native 3840x2160 WebP; separate small gallery thumbnail."
+  },
+  {
+    "id": "08",
+    "name": "Дюны Ленсойс · Landsat",
+    "url": "https://raw.githubusercontent.com/leouieda/landsat-wallpapers/main/wallpapers/len%C3%A7%C3%B3is.jpg",
+    "original": [
+      3840,
+      2160
+    ],
+    "width": 3840,
+    "height": 2160,
+    "original_name": "Дюны Ленсойс",
+    "source_id": "17",
+    "image_asset": "wallpapers/08.webp",
+    "thumb_asset": "wallpaper-thumbs/08.webp",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_page": "https://github.com/leouieda/landsat-wallpapers",
+    "credit": "Leonardo Uieda / Landsat wallpapers",
+    "transformation": "Cropped to 16:9 and encoded as native 3840x2160 WebP; separate small gallery thumbnail."
+  },
+  {
+    "id": "09",
+    "name": "Патагония · Landsat",
+    "url": "https://raw.githubusercontent.com/leouieda/landsat-wallpapers/main/wallpapers/neuqu%C3%A9n.jpg",
+    "original": [
+      3840,
+      2160
+    ],
+    "width": 3840,
+    "height": 2160,
+    "original_name": "Патагония — Неукен",
+    "source_id": "18",
+    "image_asset": "wallpapers/09.webp",
+    "thumb_asset": "wallpaper-thumbs/09.webp",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_page": "https://github.com/leouieda/landsat-wallpapers",
+    "credit": "Leonardo Uieda / Landsat wallpapers",
+    "transformation": "Cropped to 16:9 and encoded as native 3840x2160 WebP; separate small gallery thumbnail."
+  }
+]

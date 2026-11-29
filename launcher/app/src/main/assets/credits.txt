@@ -1,0 +1,110 @@
+TVHome public beta — third-party notices
+
+APPLICATION CODE
+Based on CleanYourTV by Gathin, copyright2026, MIT License.
+The original MIT notice is reproduced in licenses/PROJECT-MIT.txt.
+Source: https://github.com/Gathin23/cleanyourtv
+
+BUNDLED PHOTOGRAPHS
+All nine included photographs are distributed under CC0-1.0.
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Full CC0 text: licenses/Landsat-CC0.txt
+Changes:16:9crop, native3840x2160WebP, small gallery thumbnail.
+
+01 — Доломиты
+Source attribution: Canazei Granite Ridges / elementary wallpapers
+Source: https://unsplash.com/photos/yrwpJwDNSHE
+Original source image: https://raw.githubusercontent.com/elementary/wallpapers/main/backgrounds/Canazei%20Granite%20Ridges.jpg
+License: CC0-1.0
+
+02 — Японский минимализм
+Source attribution: Mr. Lee / elementary wallpapers
+Source: https://unsplash.com/photos/v7r8kZStqFw
+Original source image: https://raw.githubusercontent.com/elementary/wallpapers/main/backgrounds/Mr.%20Lee.jpg
+License: CC0-1.0
+
+03 — Пирс на закате
+Source attribution: Sunset by the Pier / elementary wallpapers
+Source: https://unsplash.com/photos/ces8_Bo7bhQ
+Original source image: https://raw.githubusercontent.com/elementary/wallpapers/main/backgrounds/Sunset%20by%20the%20Pier.jpg
+License: CC0-1.0
+
+04 — Гора Рорайма · Landsat
+Leonardo Uieda / Landsat wallpapers
+Source: https://github.com/leouieda/landsat-wallpapers
+Original source image: https://raw.githubusercontent.com/leouieda/landsat-wallpapers/main/wallpapers/roraima.jpg
+License: CC0-1.0
+
+05 — Амазонка · Landsat
+Leonardo Uieda / Landsat wallpapers
+Source: https://github.com/leouieda/landsat-wallpapers
+Original source image: https://raw.githubusercontent.com/leouieda/landsat-wallpapers/main/wallpapers/amazon-delta.jpg
+License: CC0-1.0
+
+06 — Долина Пати · Landsat
+Leonardo Uieda / Landsat wallpapers
+Source: https://github.com/leouieda/landsat-wallpapers
+Original source image: https://raw.githubusercontent.com/leouieda/landsat-wallpapers/main/wallpapers/vale-do-pati.jpg
+License: CC0-1.0
+
+07 — Вулкан Вильяррика · Landsat
+Leonardo Uieda / Landsat wallpapers
+Source: https://github.com/leouieda/landsat-wallpapers
+Original source image: https://raw.githubusercontent.com/leouieda/landsat-wallpapers/main/wallpapers/villarrica.jpg
+License: CC0-1.0
+
+08 — Дюны Ленсойс · Landsat
+Leonardo Uieda / Landsat wallpapers
+Source: https://github.com/leouieda/landsat-wallpapers
+Original source image: https://raw.githubusercontent.com/leouieda/landsat-wallpapers/main/wallpapers/len%C3%A7%C3%B3is.jpg
+License: CC0-1.0
+
+09 — Патагония · Landsat
+Leonardo Uieda / Landsat wallpapers
+Source: https://github.com/leouieda/landsat-wallpapers
+Original source image: https://raw.githubusercontent.com/leouieda/landsat-wallpapers/main/wallpapers/neuqu%C3%A9n.jpg
+License: CC0-1.0
+
+APP ICONS
+Original mode displays icons from applications already installed on the device.
+Those application names and marks remain with their respective owners.
+Lawnicons artwork: Lawnchair team and contributors; Apache-2.0.
+Source: https://github.com/LawnchairLauncher/lawnicons
+Pinned commit and per-icon source paths: licenses/icon-packs/manifest.json.
+License and source notice: licenses/icon-packs/lawnicons/.
+Changes: SVG rendered to512pxPNG, tinted at runtime.
+Custom brand vector sources: Simple Icons v15.0.0, CC0-1.0.
+Source: https://github.com/simple-icons/simple-icons/tree/15.0.0
+License: licenses/Simple-Icons-LICENSE.txt
+Google Material Symbols Rounded shield_lock: Apache-2.0.
+Source: https://github.com/google/material-design-icons
+License: licenses/Material-Symbols-LICENSE.txt
+
+FONTS
+Outfit: Outfit Project Authors, SIL OFL1.1; see licenses/fonts/outfit-OFL.txt.
+Manrope: Manrope Project Authors, SIL OFL1.1; see licenses/fonts/manrope-OFL.txt.
+Rubik: Rubik Project Authors, SIL OFL1.1; see licenses/fonts/rubik-OFL.txt.
+Onest: Onest Project Authors, SIL OFL1.1; see licenses/fonts/onest-OFL.txt.
+Montserrat: Montserrat.Git Project Authors, SIL OFL1.1.
+Golos Text: Golos Text Project Authors, SIL OFL1.1.
+JetBrains Mono: JetBrains Mono Project Authors, SIL OFL1.1.
+TVHomeComfort: modified Comfortaa subset; renamed identifying font records.
+Copyright2011TheComfortaaProjectAuthors, Reserved Font Name Comfortaa.
+The new family/PostScript names are TVHomeComfort/TVHomeComfort-Regular.
+Original copyright/OFL remain unchanged; no outline/shaping/axis changes by renaming.
+Roboto Slab: Apache-2.0, despite the historical robotoslab-OFL.txt filename.
+Full notices for all fonts: licenses/fonts/.
+Upstream: https://github.com/google/fonts
+OFL: https://openfontlicense.org
+
+LIBRARIES
+AndroidX RecyclerView, DynamicAnimation and AndroidX dependencies:
+Copyright The Android Open Source Project; Apache License2.0.
+Source: https://android.googlesource.com/platform/frameworks/support/
+Kotlin runtime portions retained by AndroidX, if present:
+Copyright JetBrains s.r.o. and Kotlin Programming Language contributors; Apache-2.0.
+Source: https://github.com/JetBrains/kotlin
+License text: licenses/Apache-2.0.txt
+
+This beta bundles static photographs only. User-selected remote sources are
+separate from this bundled asset set; their repository/image notices apply.
