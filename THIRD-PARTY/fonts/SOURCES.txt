@@ -1,0 +1,8 @@
+Upstream fonts: https://github.com/google/fonts
+Outfit, Manrope, Rubik, Onest, Montserrat, GolosText and JetBrainsMono: SILOFL1.1.
+RobotoSlab: Apache-2.0. Full copyright/license notices are bundled with each font.
+Several fonts are Latin/Cyrillic subsets; original copyright/license tables preserved.
+Comfortaa subset was renamed TVHomeComfort for public redistribution because
+Comfortaa is a Reserved Font Name. Font nameIDs1/3/4/6/16/17/21/22/25, when present,
+are consistently renamed; outlines, shaping and axes unchanged by renaming.
+See rename-public-font.py; original Comfortaa copyright/OFL declaration is retained.
