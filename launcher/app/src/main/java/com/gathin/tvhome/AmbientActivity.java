@@ -2,7 +2,7 @@ package com.gathin.tvhome;
 import android.app.*;import android.os.*;import android.view.*;
 public final class AmbientActivity extends Activity {
     private AmbientScene scene;
-    @Override public void onCreate(Bundle state){super.onCreate(state);getWindow().setFlags(1024,1024);getWindow().getDecorView().setSystemUiVisibility(5894);scene=new AmbientScene(this);setContentView(scene.root);}
+    @Override public void onCreate(Bundle state){super.onCreate(state);getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN|WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);getWindow().getDecorView().setSystemUiVisibility(5894);scene=new AmbientScene(this);setContentView(scene.root);}
     @Override protected void onResume(){super.onResume();scene.start();}
     @Override protected void onPause(){scene.stop();super.onPause();finish();}
     @Override protected void onDestroy(){scene.close();super.onDestroy();}

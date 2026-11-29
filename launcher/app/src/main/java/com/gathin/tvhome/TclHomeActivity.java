@@ -341,7 +341,11 @@ public final class TclHomeActivity extends Activity {
         return super.onKeyDown(key,e);
     }
     @Override public void onBackPressed(){focusDock();}
-    @Override protected void onResume(){super.onResume();ensureOpaqueHome();if(!layoutSignature.equals(homeSignature()))build();if(root!=null)TclTypography.apply(root,prefs.getString("main_font","system"));resumed=true;progress.setHostActive(true);media.subscribe(playerChanged);media.refresh();if(weatherUpdates!=null)weatherUpdates.start();lastInteraction=SystemClock.uptimeMillis();if(backdrop!=null)backdrop.start();handler.removeCallbacks(tick);handler.post(tick);PublicSetupActivity.offerOnce(this);}
+    @Override protected void onResume(){super.onResume();ensureOpaqueHome();
+        // Let the launcher's idle timer reach its saver before Android starts a second one.
+        // Android ignores this window flag while Home is covered; disabling our saver clears it.
+        getWindow().setFlags(prefs.getBoolean("saver_enabled",true)?WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON:0,WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if(!layoutSignature.equals(homeSignature()))build();if(root!=null)TclTypography.apply(root,prefs.getString("main_font","system"));resumed=true;progress.setHostActive(true);media.subscribe(playerChanged);media.refresh();if(weatherUpdates!=null)weatherUpdates.start();lastInteraction=SystemClock.uptimeMillis();if(backdrop!=null)backdrop.start();handler.removeCallbacks(tick);handler.post(tick);PublicSetupActivity.offerOnce(this);}
     @Override protected void onPause(){spotifyHomeReturn.onHomePaused();media.cancelPendingPlay();progress.setHostActive(false);media.unsubscribe(playerChanged);if(weatherUpdates!=null)weatherUpdates.stop();if(equalizer!=null)equalizer.setPlaying(false);if(backdrop!=null)backdrop.stop();resumed=false;handler.removeCallbacks(tick);super.onPause();}
     @Override protected void onDestroy(){spotifyHomeReturn.close();media.unsubscribe(playerChanged);if(weatherUpdates!=null)weatherUpdates.close();if(backdrop!=null)backdrop.close();handler.removeCallbacks(tick);super.onDestroy();}
 }
