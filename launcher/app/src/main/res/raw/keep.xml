@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- app_banners names drawables at run time, which resource shrinking cannot see: keep every banner_*.
+     The extra font families are looked up by name as well (LauncherFonts picks manrope_400, rubik_300,
+     onest_500 and so on), so they must survive the shrinker too. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/banner_*,@font/*" />
