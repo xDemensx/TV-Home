@@ -1,0 +1,10 @@
+Selected elementary wallpapers, published as CC0 before June 8, 2017.
+Source copyright notice: https://github.com/elementary/wallpapers/blob/main/debian/copyright
+
+Canazei Granite Ridges: https://unsplash.com/photos/yrwpJwDNSHE
+Mr. Lee: https://unsplash.com/photos/v7r8kZStqFw
+Sunset by the Pier: https://unsplash.com/photos/ces8_Bo7bhQ
+
+Only these three photographs from the elementary collection are included.
+CC0 terms: https://creativecommons.org/publicdomain/zero/1.0/
+Changes: 16:9 crop, native4K WebP encoding and separate thumbnail.
