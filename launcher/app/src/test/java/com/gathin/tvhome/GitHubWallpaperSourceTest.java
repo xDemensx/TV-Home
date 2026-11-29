@@ -1,0 +1,17 @@
+package com.gathin.tvhome;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class GitHubWallpaperSourceTest {
+    private static final String SHA="0123456789abcdef0123456789abcdef01234567";
+    @Test public void repositoryTreeUrlPreservesBranchAndFolder(){GitHubWallpaperSource s=GitHubWallpaperSource.parse("https://github.com/Owner/Wallpapers/tree/main/Images/4K/","","");assertEquals("Owner",s.owner);assertEquals("Wallpapers",s.repo);assertEquals("main",s.ref);assertEquals("Images/4K",s.folder);}
+    @Test public void explicitRefSupportsSlashBranches(){GitHubWallpaperSource s=GitHubWallpaperSource.parse("owner/.wallpapers.git","feature/nature","Images 4K");assertEquals(".wallpapers",s.repo);assertTrue(s.commitApi(s.ref).endsWith("feature%2Fnature"));assertEquals("Images 4K",s.folder);}
+    @Test public void rawImageUrlUsesImmutableCommitAndEncodesEachPathSegment(){GitHubWallpaperSource s=GitHubWallpaperSource.parse("owner/repo","","");assertEquals("https://raw.githubusercontent.com/owner/repo/"+SHA+"/wallpapers/Snow%20%2B%20Sky.webp",s.rawUrl(SHA,"wallpapers/Snow + Sky.webp"));}
+    @Test public void percentEncodedTraversalIsRejected(){reject("https://github.com/a/b/tree/main/%2e%2e/private");reject("https://github.com/a/b/tree/main/..%2Fprivate");}
+    @Test public void tokensPrivateHostsAndOtherProtocolsAreRejected(){for(String input:new String[]{"http://github.com/a/b","file:///tmp/wallpapers","https://github.com.evil.example/a/b","https://github.com@evil.example/a/b","https://user:secret@github.com/a/b","https://127.0.0.1/a/b","https://github.com/a/b?token=secret","https://github.com/a/b#token","https://github.com:443/a/b"})reject(input);}
+    @Test public void onlyStaticImageTypesAndSafePathsAreAccepted(){for(String input:new String[]{"a.jpg","images/Nature.JPEG","img/зелень.webp","clouds.png"})assertTrue(input,GitHubWallpaperSource.imagePath(input));for(String input:new String[]{"a.mp4","a.gif","../a.jpg","/a.jpg","a/../b.png","a\\b.jpg","a//b.jpg","http://a/b.jpg","a\0.jpg"})assertFalse(input,GitHubWallpaperSource.imagePath(input));}
+    @Test public void networkRequestsCannotFollowRedirectsToUntrustedHosts(){for(String input:new String[]{"https://api.github.com/repos/a/b","https://raw.githubusercontent.com/a/b/file.jpg","https://api.github.com:443/repos/a/b"})assertTrue(input,GitHubWallpaperSource.trustedNetworkUrl(input));for(String input:new String[]{"http://api.github.com/a","https://api.github.com.evil/a","https://raw.githubusercontent.com@127.0.0.1/a","https://raw.githubusercontent.com:8443/a","file:///a","https://objects.githubusercontent.com/a"})assertFalse(input,GitHubWallpaperSource.trustedNetworkUrl(input));}
+    @Test public void sourceAndCacheIdentityDistinguishRefsAndImages(){GitHubWallpaperSource a=GitHubWallpaperSource.parse("owner/repo","main","4K"),b=GitHubWallpaperSource.parse("OWNER/REPO","main","4K"),c=GitHubWallpaperSource.parse("owner/repo","main","HD");assertEquals(a.fingerprint(),b.fingerprint());assertNotEquals(a.fingerprint(),c.fingerprint());String key=GitHubWallpaperSource.key(a.repositoryUrl(),SHA,"a.png",SHA);assertTrue(GitHubWallpaperSource.cacheKey(key));assertEquals(key,GitHubWallpaperSource.key(b.repositoryUrl(),SHA,"a.png",SHA));assertNotEquals(key,GitHubWallpaperSource.key(a.repositoryUrl(),SHA,"b.png",SHA));assertFalse(GitHubWallpaperSource.cacheKey("../a"));}
+    private static void reject(String input){try{GitHubWallpaperSource.parse(input,"","");fail(input);}catch(IllegalArgumentException expected){}}
+}
