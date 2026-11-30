@@ -21,6 +21,7 @@ public final class UpdatesActivity extends Activity {
     private LinearLayout notesPanel;
     private ScrollView notesScroll;
     private UpdatePolicy.Release shownNotes,layoutRelease;
+    private String shownNotesHint;
     private final Map<String,View> actionViews=new LinkedHashMap<>();
     private final Runnable changed=this::render;
 
@@ -48,7 +49,7 @@ public final class UpdatesActivity extends Activity {
         setText(statusText,updates.status());
         String file=release!=null&&release.apk()!=null?"APK DM Launcher · "+size(release.apk().size):"";
         setText(fileText,file);fileText.setVisibility(file.isEmpty()?View.GONE:View.VISIBLE);
-        renderNotes(release);
+        renderNotes(updates.notesRelease());
     }
     private String size(long bytes){return String.format(Locale.ROOT,"%.1f МБ",bytes/1048576.0);}
     private static void setText(TextView view,String value){if(!TextUtils.equals(view.getText(),value))view.setText(value);}
@@ -93,12 +94,12 @@ public final class UpdatesActivity extends Activity {
         TextView hint=text("Проверка и скачивание запускаются здесь. Установку подтверждает Android; может понадобиться разрешение «Установка неизвестных приложений» для DM Launcher.",14,MUTED,400);
         hint.setLineSpacing(dp(4),1);hint.setPadding(dp(18),dp(18),dp(18),0);list.addView(hint,new LinearLayout.LayoutParams(-1,-2));
         View selected=actionViews.get(wanted);
-        if(selected==null||(wanted.equals("notes")&&updates.release()==null))selected=actionViews.values().iterator().next();
+        if(selected==null)selected=actionViews.values().iterator().next();
         // Capture before setContentView: its initial focus can briefly select the first row.
         View target=selected;setContentView(root);target.post(target::requestFocus);
     }
     private void buildNotes(LinearLayout list){
-        shownNotes=null;
+        shownNotes=null;shownNotesHint=null;
         notesPanel=new LinearLayout(this);notesPanel.setOrientation(LinearLayout.VERTICAL);
         notesPanel.setPadding(dp(18),dp(16),dp(18),dp(16));notesPanel.setBackground(shape(0xff151c22,14));
         LinearLayout.LayoutParams panelParams=new LinearLayout.LayoutParams(-1,-2);panelParams.topMargin=dp(14);
@@ -116,17 +117,17 @@ public final class UpdatesActivity extends Activity {
             notesScroll.setBackground(shape(focused?0xff253440:0,10));notesScroll.setVerticalScrollBarEnabled(focused);
             if(focused)focusedKey="notes";
         });
-        renderNotes(updates.release());
+        renderNotes(updates.notesRelease());
     }
     private void renderNotes(UpdatePolicy.Release release){
-        if(release==null){notesPanel.setVisibility(View.GONE);shownNotes=null;return;}
-        notesPanel.setVisibility(View.VISIBLE);
+        String hint=updates.notesHint();
         // A progress tick must not reset the reading position or the focused view.
-        if(release==shownNotes)return;
-        shownNotes=release;
-        setText(notesTitle,"Что нового в "+release.tag);
-        setText(notesText,release.notes.isEmpty()?"Описание изменений для этого выпуска пока не добавлено.":release.notes);
-        notesScroll.setContentDescription("Что нового в "+release.tag+". Прокрутка вверх и вниз");
+        if(release==shownNotes&&TextUtils.equals(hint,shownNotesHint))return;
+        shownNotes=release;shownNotesHint=hint;
+        String title=release==null?"Что нового":UpdatePolicy.sameVersion(release.tag,BuildConfig.VERSION_NAME)?"Что нового в установленной версии "+release.tag:"Что нового в "+release.tag;
+        setText(notesTitle,title);
+        setText(notesText,release!=null&&!release.notes.isEmpty()?release.notes:hint);
+        notesScroll.setContentDescription(title+". Прокрутка вверх и вниз");
         notesScroll.scrollTo(0,0);
     }
     private void addDetail(LinearLayout heading,TextView view,int margin){

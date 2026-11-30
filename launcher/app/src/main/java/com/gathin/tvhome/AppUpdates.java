@@ -22,7 +22,8 @@ final class AppUpdates {
     private volatile long generation;
     private boolean busy;
     private String status="Нажмите «Проверить обновления».";
-    private UpdatePolicy.Release release;
+    private String notesHint="Нажмите «Проверить обновления», чтобы прочитать изменения.";
+    private UpdatePolicy.Release release,notesRelease;
     private File ready;
     private AppUpdates(Context context){this.context=context;}
     void subscribe(Runnable changed){if(!listeners.contains(changed))listeners.add(changed);}
@@ -30,12 +31,14 @@ final class AppUpdates {
     boolean busy(){return busy;}
     String status(){return status;}
     UpdatePolicy.Release release(){return release;}
+    UpdatePolicy.Release notesRelease(){return notesRelease;}
+    String notesHint(){return notesHint;}
     boolean ready(){return ready!=null&&ready.isFile();}
     private void changed(){for(Runnable listener:new ArrayList<>(listeners))listener.run();}
     private void post(long ticket,Runnable action){main.post(()->{if(ticket==generation)action.run();});}
-    void cancel(){generation++;if(work!=null)work.cancel(true);busy=false;status="Операция отменена. Можно повторить проверку.";changed();}
+    void cancel(){generation++;if(work!=null)work.cancel(true);busy=false;status="Операция отменена. Можно повторить проверку.";if(notesRelease==null)notesHint="Проверка отменена. Повторите проверку, чтобы прочитать изменения.";changed();}
     void check(){
-        if(busy)return;long ticket=++generation;busy=true;ready=null;release=null;status="Проверяем GitHub Releases…";changed();
+        if(busy)return;long ticket=++generation;busy=true;ready=null;release=null;notesRelease=null;notesHint="Загружаем описание…";status="Проверяем GitHub Releases…";changed();
         work=worker.submit(()->{
             try{
                 JSONArray values=new JSONArray(http.releases(()->ticket==generation));List<UpdatePolicy.Release> releases=new ArrayList<>();
@@ -49,14 +52,15 @@ final class AppUpdates {
                     releases.add(new UpdatePolicy.Release(tag,value.optBoolean("draft"),value.optBoolean("prerelease"),assets,value.isNull("body")?"":value.optString("body","")));
                 }
                 UpdatePolicy.Release found=UpdatePolicy.newest(releases,BuildConfig.VERSION_NAME);
+                UpdatePolicy.Release description=found!=null?found:UpdatePolicy.installedRelease(releases,BuildConfig.VERSION_NAME);
                 String result=found==null?(releases.isEmpty()?(values.length()==0?"В репозитории пока нет опубликованных выпусков DM Launcher.":"Не удалось определить версию выпуска. Проверьте страницу проекта."):"Установлена актуальная версия. Новых обновлений нет.")
                     :found.apk()==null?"Найден выпуск "+found.tag+", но проверяемый APK ещё не прикреплён.":"Доступна новая версия "+found.tag+(found.prerelease?" · бета-выпуск":"")+".";
-                post(ticket,()->{release=found;busy=false;status=result;changed();});
+                post(ticket,()->{release=found;notesRelease=description;notesHint=description==null?"Для установленной версии описание пока не опубликовано.":description.notes.isEmpty()?"Описание изменений для этого выпуска пока не добавлено.":"";busy=false;status=result;changed();});
             }catch(Exception failure){failed(ticket,failure);}
         });
     }
     void download(){
-        if(busy||release==null||release.apk()==null)return;
+        if(busy||release==null||!UpdatePolicy.newer(release.tag,BuildConfig.VERSION_NAME)||release.apk()==null)return;
         UpdatePolicy.Release selected=release;UpdatePolicy.Asset asset=selected.apk();long ticket=++generation;busy=true;ready=null;status="Скачивание APK · 0%";changed();
         work=worker.submit(()->{
             File part=null;
@@ -77,7 +81,7 @@ final class AppUpdates {
         });
     }
     void prepareInstall(Consumer<File> verified){
-        if(busy||!ready()||release==null||release.apk()==null)return;
+        if(busy||!ready()||release==null||!UpdatePolicy.newer(release.tag,BuildConfig.VERSION_NAME)||release.apk()==null)return;
         File target=ready;UpdatePolicy.Release selected=release;long ticket=++generation;busy=true;status="Проверяем файл перед установкой…";changed();
         work=worker.submit(()->{try{UpdateApkVerifier.verify(context,target,selected,selected.apk());post(ticket,()->{busy=false;status="Установку подтверждает системный установщик Android.";changed();verified.accept(target);});}catch(Exception failure){target.delete();post(ticket,()->ready=null);failed(ticket,failure);}});
     }
@@ -86,7 +90,7 @@ final class AppUpdates {
         String detail=failure.getMessage();
         String message=failure instanceof IOException&&detail!=null&&detail.length()<=180&&detail.matches("(?s).*[А-Яа-я].*")?detail:"Не удалось проверить обновление. Попробуйте ещё раз.";
         if(failure instanceof java.net.SocketTimeoutException||failure instanceof java.net.UnknownHostException||failure instanceof javax.net.ssl.SSLException)message="Нет соединения с GitHub. Проверьте интернет и повторите.";
-        final String visible=message;post(ticket,()->{busy=false;status=visible;changed();});
+        final String visible=message;post(ticket,()->{busy=false;status=visible;if(notesRelease==null)notesHint="Не удалось загрузить описание. Повторите проверку.";changed();});
     }
     static File folder(Context context){return new File(context.getFilesDir(),"app-updates");}
     static File file(Context context,String digest){if(!digest.matches("[0-9a-f]{64}"))throw new IllegalArgumentException();return new File(folder(context),digest+".apk");}

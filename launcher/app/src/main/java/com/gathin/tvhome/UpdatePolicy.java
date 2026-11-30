@@ -54,6 +54,11 @@ final class UpdatePolicy {
         for(Release r:releases)if(!r.draft&&newer(r.tag,installed)&&(best==null||newer(r.tag,best.tag)))best=r;
         return best;
     }
+    /** Read the installed release's notes without treating that release as an update. */
+    static Release installedRelease(List<Release> releases,String installed) {
+        for(Release r:releases)if(!r.draft&&sameVersion(r.tag,installed))return r;
+        return null;
+    }
     static boolean sameSigners(List<String> current,List<String> candidate) {
         return current!=null&&candidate!=null&&!current.isEmpty()&&!candidate.isEmpty()&&new HashSet<>(current).equals(new HashSet<>(candidate));
     }
