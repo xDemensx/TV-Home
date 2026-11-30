@@ -17,14 +17,14 @@
   },
   "signer_certificate_sha256": "09b135d967dfcb508ee835be592fea003ddc32d4d9a430e0bb90a4fa2a94d343",
   "build": "PASS",
-  "status": "publication_prepared",
+  "status": "public_beta08_published",
   "working_name": "TV Home",
   "test_date": "2026-11-30",
-  "public_release_published": false,
+  "public_release_published": true,
   "github_publication_authorized": true,
-  "latest_published_version": "0.1.0-beta07",
+  "latest_published_version": "0.1.0-beta08",
   "public_repository": "https://github.com/xDemensx/TV-Home",
-  "latest_public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta07",
+  "latest_public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta08",
   "physical_TV_install": true,
   "agent_physical_TV_install": true,
   "physical_device_connected_now": false,
@@ -111,7 +111,8 @@
     "preferences_wallpapers_and_original_economy_survived_upgrade_cold_start": true,
     "in_app_update_install_cycle_for_beta08_tested": false,
     "actual_GitHub_check_on_Xiaomi_completed": true,
-    "actual_GitHub_check_result": "up_to_date"
+    "actual_GitHub_check_result": "up_to_date",
+    "beta07_policy_selects_published_beta08_with_verified_digest": true
   },
   "previous_local_trial": {
     "version": "0.1.0-beta06",
@@ -375,7 +376,7 @@
     ]
   },
   "known_limitations": [
-    "The owner authorized publication of beta08; preparation is in progress. The latest completed public release is beta07.",
+    "Beta08 is published as a public prerelease; physical HDMI passthrough switching remains untested because the Xiaomi exposes zero TV inputs.",
     "Xiaomi reports zero TV inputs through Android TvInputManager. The fallback UI was verified; physical HDMI port switching on a television with registered passthrough inputs was not tested.",
     "Updater available/downloading/ready/error states were simulated in debug on the emulator; the physical Xiaomi performed a real GitHub check without downloading or opening the installer.",
     "The full previous media/weather/network/performance integration suite was not repeated; existing settings and two downloaded wallpaper files were verified unchanged across upgrade and cold restart."
@@ -634,11 +635,29 @@
       "source_snapshot_note": "The release source archive is the frozen source-commit snapshot; publication verification metadata is recorded in a later documentation-only commit."
     }
   },
-  "publication_target_version": "0.1.0-beta08",
   "public_branding": {
     "application_name": "TV Home",
     "screensaver_name": "TV Home · часы и погода",
     "manufacturer_specific_display_names": false,
     "scope": "Android TV / Google TV televisions and set-top boxes, Android 8.0+"
+  },
+  "publication": {
+    "release_id": 463190480,
+    "tag": "v0.1.0-beta08",
+    "published_at": "2026-11-30T10:09:45Z",
+    "draft": false,
+    "prerelease": true,
+    "source_commit": "82c974e236769a8a7e11788a6e38e9a68c258117",
+    "source_files": 407,
+    "source_archive_matches_tag_tree": true,
+    "all_five_asset_sha256_and_anonymous_downloads_verified": true,
+    "asset_sha256": {
+      "RELEASE.txt": "71ec98783a24754e31cca36ca45030dea4140626a992a21772caef6d0abb6950",
+      "SHA256SUMS.txt": "60e881dc7400df6a67d11c8d2f32692c17ed79fc2e740017cf880c7173befe9e",
+      "TVHome-0.1.0-beta08-screenshots.zip": "5a156fc83dbd3bc2fe72ac98f25ce42d47c5ff5e4d0ddfcd596d0ba9d75c67c2",
+      "TVHome-0.1.0-beta08-source.zip": "601a8a32792c00bb3244aced822fc2a63f2a71d678a53fca704c686c51f95a0a",
+      "TVHome-0.1.0-beta08.apk": "39fbda0965b43190e6b7f5e03699c7e537f7124b4bab7846ab60367d37409db0"
+    },
+    "source_snapshot_note": "The release source archive is the frozen source-commit snapshot; publication verification metadata is recorded afterward in a documentation-only commit."
   }
 }
