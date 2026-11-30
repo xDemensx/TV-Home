@@ -23,9 +23,21 @@ public final class TclSettingsActivity extends Activity {
     private boolean maintenanceBusy;
     private long maintenanceGeneration;
     private String maintenanceStatus="Показатели обновляются по запросу";
+    private boolean settingsVisible;
+    private TvInputManager observedInputs;
+    private String focusedInputKey;
+    private final Handler inputChanges=new Handler(Looper.getMainLooper());
+    private final Runnable refreshInputs=()->{if(settingsVisible&&page.equals("inputs")&&!isFinishing()&&!isDestroyed())render();};
+    private final TvInputManager.TvInputCallback inputCallback=new TvInputManager.TvInputCallback(){
+        @Override public void onInputAdded(String id){inputsChanged();}
+        @Override public void onInputRemoved(String id){inputsChanged();}
+        @Override public void onInputUpdated(String id){inputsChanged();}
+        @Override public void onInputStateChanged(String id,int state){inputsChanged();}
+        @Override public void onTvInputInfoUpdated(TvInputInfo info){inputsChanged();}
+    };
     private static final int WHITE=0xffedf2f8,MUTED=0xffaab6c2;
     private static final class Row {
-        String title,summary,font,previewPack;int glyph;Drawable icon;Boolean toggle,checked;Runnable action;
+        String title,summary,font,previewPack,key;int glyph;Drawable icon;Boolean toggle,checked;Runnable action;
         Row(String t,String s,int g,Runnable a){title=t;summary=s;glyph=g;action=a;}
     }
     @Override public void onCreate(Bundle state){super.onCreate(state);prefs=PhotoBackdrop.prefs(this);page=getIntent().getStringExtra("page");if(page==null)page="root";targetPackage=getIntent().getStringExtra("package");if(targetPackage==null)targetPackage="";render();if(page.equals("performance"))requestPerformance(false);}
@@ -59,7 +71,7 @@ public final class TclSettingsActivity extends Activity {
             row("Размер значков",prefs.getInt("dock_icon_scale",100)+"%",SettingsGlyph.DOCK,this::iconSize);
             category("Скринсейвер","Запуск, шрифт, часы и погода",9,"saver");
             category("Приложения в доке",dockPackages().size()+" приложений",SettingsGlyph.APPS,"dock");
-            category("Входы HDMI / AV","Подключённые устройства",SettingsGlyph.INPUT,"inputs");
+            category("Входы HDMI / AV","Входы этого устройства и системные настройки",SettingsGlyph.INPUT,"inputs");
             category("Мини-плеер",MediaSourcePrefs.summary(this),SettingsGlyph.MUSIC,"media");
             category("Производительность",PerformancePrefs.economy(this)?"Экономный режим включён":"Режим, память и собственный кэш",SettingsGlyph.SETTINGS,"performance");
             row("Город погоды",WeatherLocation.summary(this),10,()->startActivity(new Intent(this,WeatherCityPickerActivity.class)));
@@ -117,13 +129,62 @@ public final class TclSettingsActivity extends Activity {
             row("Подготовка приложения","Домашний экран, музыка и погода",SettingsGlyph.SETTINGS,()->startActivity(new Intent(this,PublicSetupActivity.class)));
             row("Лицензии и авторы","Код, шрифты, значки и фотографии",SettingsGlyph.LOCK,()->startActivity(new Intent(this,PublicNoticesActivity.class)));
             row("Конфиденциальность","Что хранится на телевизоре и какие запросы отправляются",SettingsGlyph.LOCK,()->startActivity(new Intent(this,PublicNoticesActivity.class).putExtra("document","privacy")));break;
-        case "inputs":title="Входы HDMI / AV";description="Выберите подключённое устройство";
-            TvInputManager manager=(TvInputManager)getSystemService(TV_INPUT_SERVICE);
-            if(manager!=null)for(TvInputInfo input:manager.getTvInputList())if(input.isPassthroughInput()){
-                CharSequence custom=input.loadCustomLabel(this);String name=(custom!=null?custom:input.loadLabel(this)).toString();
-                row(name,manager.getInputState(input.getId())==TvInputManager.INPUT_STATE_CONNECTED?"Есть сигнал":"Нет сигнала",SettingsGlyph.INPUT,()->{try{startActivity(new Intent(Intent.ACTION_VIEW,TvContract.buildChannelUriForPassthroughInput(input.getId())));}catch(Exception e){toast("Не удалось открыть вход");}});
-            }break;
+        case "inputs":buildInputsPage();break;
         }
+    }
+    private void buildInputsPage(){
+        title="Входы HDMI / AV";
+        description="Выберите вход этого устройства. Входы подключённого телевизора управляются на самом телевизоре.";
+        boolean unavailable=false;int count=0;
+        try{
+            TvInputManager manager=(TvInputManager)getSystemService(TV_INPUT_SERVICE);
+            List<TvInputInfo> inputs=manager==null?null:manager.getTvInputList();
+            Set<String> seen=new HashSet<>();
+            if(inputs!=null)for(TvInputInfo input:inputs){
+                if(input==null||!input.isPassthroughInput())continue;
+                String id=input.getId();if(id==null||id.isEmpty()||!seen.add(id))continue;
+                String name="Вход HDMI / AV";
+                try{
+                    CharSequence custom=input.loadCustomLabel(this),label=custom==null||custom.toString().trim().isEmpty()?input.loadLabel(this):custom;
+                    if(label!=null&&!label.toString().trim().isEmpty())name=label.toString();
+                }catch(RuntimeException removedPackage){/* A stale provider must not hide the remaining inputs. */}
+                String status="Состояние недоступно";
+                try{
+                    switch(manager.getInputState(id)){
+                        case TvInputManager.INPUT_STATE_CONNECTED:status="Подключён";break;
+                        case TvInputManager.INPUT_STATE_CONNECTED_STANDBY:status="Устройство в режиме ожидания";break;
+                        case TvInputManager.INPUT_STATE_DISCONNECTED:status="Не подключён";break;
+                    }
+                }catch(RuntimeException unavailableState){ }
+                Row port=row(name,status,SettingsGlyph.INPUT,()->{
+                    try{startActivity(new Intent(Intent.ACTION_VIEW,TvContract.buildChannelUriForPassthroughInput(id)));}
+                    catch(RuntimeException unavailableViewer){toast("Не удалось открыть вход. Попробуйте системные настройки.");}
+                });port.key="input:"+id;count++;
+            }
+        }catch(RuntimeException unavailableService){unavailable=true;}
+        if(count==0){
+            description=unavailable?"Не удалось прочитать входы устройства. Попробуйте обновить список или открыть системные настройки."
+                :"Android не предоставил список HDMI / AV. Если это ТВ-приставка, выбирайте вход подключённого телевизора его пультом или через меню самого телевизора.";
+            row(unavailable?"Не удалось получить входы":"Список входов недоступен","Входы могут быть доступны в меню самого телевизора",SettingsGlyph.INPUT,null);
+        }
+        Row refresh=row("Обновить список","Повторить поиск доступных входов",SettingsGlyph.INPUT,()->{focusedInputKey="inputs-refresh";render();});refresh.key="inputs-refresh";
+        Row system=row("Системные настройки","Настройки этого устройства",SettingsGlyph.SETTINGS,()->system(Settings.ACTION_SETTINGS));system.key="inputs-system";
+    }
+    private void inputsChanged(){
+        if(!settingsVisible||!page.equals("inputs"))return;
+        inputChanges.removeCallbacks(refreshInputs);inputChanges.postDelayed(refreshInputs,100);
+    }
+    private void observeInputs(){
+        if(!settingsVisible||!page.equals("inputs")){stopObservingInputs();return;}
+        if(observedInputs!=null)return;
+        try{
+            TvInputManager manager=(TvInputManager)getSystemService(TV_INPUT_SERVICE);
+            if(manager!=null){manager.registerCallback(inputCallback,inputChanges);observedInputs=manager;}
+        }catch(RuntimeException unavailableService){/* Manual refresh and system settings remain available. */}
+    }
+    private void stopObservingInputs(){
+        inputChanges.removeCallbacks(refreshInputs);
+        if(observedInputs!=null){try{observedInputs.unregisterCallback(inputCallback);}catch(RuntimeException unavailableService){ }observedInputs=null;}
     }
     private String measured(long value){return PerformanceSnapshot.size(this,value);}
     private void buildPerformancePage(){
@@ -219,6 +280,13 @@ public final class TclSettingsActivity extends Activity {
     }
     private void render(){
         focused=focusByPage.getOrDefault(page,0);buildPage();
+        if(page.equals("inputs")){
+            int selected=-1;
+            if(focusedInputKey!=null)for(int i=0;i<rows.size();i++)if(focusedInputKey.equals(rows.get(i).key)){selected=i;break;}
+            if(selected<0&&focusedInputKey!=null)for(int i=0;i<rows.size();i++)if("inputs-refresh".equals(rows.get(i).key)){selected=i;break;}
+            if(selected<0)for(int i=0;i<rows.size();i++)if(rows.get(i).action!=null){selected=i;break;}
+            focused=Math.max(0,selected);focusByPage.put(page,focused);
+        }
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.HORIZONTAL);root.setBackgroundColor(0xff101419);root.setPadding(dp(48),dp(30),dp(42),dp(30));root.setClipChildren(false);
         LinearLayout heading=new LinearLayout(this);heading.setOrientation(LinearLayout.VERTICAL);heading.setPadding(dp(8),dp(38),dp(36),0);root.addView(heading,new LinearLayout.LayoutParams(dp(300),-1));
         TextView back=text("‹  Настройки",13,MUTED,400);back.setPadding(0,0,0,dp(22));heading.addView(back);back.setOnClickListener(v->onBackPressed());
@@ -247,12 +315,13 @@ public final class TclSettingsActivity extends Activity {
             if(r.toggle!=null||r.checked!=null){View indicator=new PreferenceIndicator(this,r.toggle,r.checked);LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(dp(42),dp(26));rp.leftMargin=dp(12);item.addView(indicator,rp);}
             else if(r.action!=null){arrow=text("›",24,MUTED,400);LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(dp(22),-2);ap.leftMargin=dp(12);item.addView(arrow,ap);}
             final TextView trailing=arrow;
-            item.setOnFocusChangeListener((v,f)->{animateFocus(item,f,primary,secondary,r.icon==null?icon:null,trailing);if(f){focused=index;focusByPage.put(page,index);if(r.previewPack!=null)caption.setText(r.summary+"\n\n"+IconPacks.coverage(this,r.previewPack,dockPackages())+"\n\nЕсли значка нет в паке, используется оригинальная иконка приложения.");}});
-            if(r.action!=null)item.setOnClickListener(v->{focused=index;focusByPage.put(page,index);r.action.run();});if(i==focused&&r.action!=null)focusView=item;
+            item.setOnFocusChangeListener((v,f)->{animateFocus(item,f,primary,secondary,r.icon==null?icon:null,trailing);if(f){focused=index;focusByPage.put(page,index);if(page.equals("inputs"))focusedInputKey=r.key;if(r.previewPack!=null)caption.setText(r.summary+"\n\n"+IconPacks.coverage(this,r.previewPack,dockPackages())+"\n\nЕсли значка нет в паке, используется оригинальная иконка приложения.");}});
+            if(r.action!=null)item.setOnClickListener(v->{focused=index;focusByPage.put(page,index);if(page.equals("inputs"))focusedInputKey=r.key;r.action.run();});if(i==focused&&r.action!=null)focusView=item;
         }
         setContentView(root);
         if(animatePage&&!PerformancePrefs.economy(this)){scroll.setAlpha(0);scroll.setTranslationX(dp(10)*pageDirection);scroll.animate().alpha(1).translationX(0).setDuration(170).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();}animatePage=false;
         View selected=focusView;if(selected!=null)selected.post(selected::requestFocus);
+        observeInputs();
     }
     private void animateFocus(LinearLayout row,boolean focused,TextView title,TextView summary,ImageView icon,TextView arrow){
         Object prior=row.getTag();if(prior instanceof android.animation.ValueAnimator)((android.animation.ValueAnimator)prior).cancel();
@@ -280,7 +349,9 @@ public final class TclSettingsActivity extends Activity {
     private void toast(String message){Toast.makeText(this,message,Toast.LENGTH_SHORT).show();}
     @Override public void onBackPressed(){if(history.isEmpty())finish();else{page=history.pop();animatePage=true;pageDirection=-1;render();}}
     @Override public void finish(){setResult(RESULT_OK);super.finish();overridePendingTransition(PerformancePrefs.economy(this)?0:R.anim.tcl_page_enter,PerformancePrefs.economy(this)?0:R.anim.tcl_page_exit);}
+    @Override protected void onStart(){super.onStart();settingsVisible=true;observeInputs();}
+    @Override protected void onStop(){settingsVisible=false;stopObservingInputs();super.onStop();}
     @Override protected void onResume(){super.onResume();if(firstResume){firstResume=false;return;}render();if(page.equals("performance"))requestPerformance(false);}
-    @Override protected void onDestroy(){maintenanceGeneration++;maintenance.shutdownNow();maintenanceResults.removeCallbacksAndMessages(null);super.onDestroy();}
+    @Override protected void onDestroy(){stopObservingInputs();maintenanceGeneration++;maintenance.shutdownNow();maintenanceResults.removeCallbacksAndMessages(null);super.onDestroy();}
     @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){super.onRequestPermissionsResult(request,permissions,results);if(VisualizationAccess.result(this,request,results))render();}
 }

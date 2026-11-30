@@ -93,7 +93,7 @@ public final class LauncherFonts extends Application implements Application.Acti
             if(title!=null && title.getParent() instanceof ViewGroup && ((ViewGroup)title.getParent()).getChildCount()==1)((View)title.getParent()).setVisibility(View.GONE);
         }
 
-        if(activity instanceof TclHomeActivity || activity instanceof TclSettingsActivity || activity instanceof PublicSetupActivity || activity instanceof AmbientActivity || "android.service.dreams.DreamActivity".equals(activity.getClass().getName()))return;
+        if(activity instanceof TclHomeActivity || activity instanceof TclSettingsActivity || activity instanceof PublicSetupActivity || activity instanceof UpdatesActivity || activity instanceof AmbientActivity || "android.service.dreams.DreamActivity".equals(activity.getClass().getName()))return;
         // Also catches recycled grid labels and TextClock updates without changing their text/spans.
         View decor = activity.getWindow().getDecorView();
         decor.getViewTreeObserver().addOnPreDrawListener(() -> {
