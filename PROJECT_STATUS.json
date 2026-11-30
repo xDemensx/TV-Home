@@ -1,9 +1,9 @@
 {
-  "version": "0.1.0-beta08",
-  "version_code": 8,
+  "version": "0.1.0-beta09",
+  "version_code": 9,
   "package": "org.tvhome.launcher",
-  "apk_bytes": 11979536,
-  "apk_sha256": "39fbda0965b43190e6b7f5e03699c7e537f7124b4bab7846ab60367d37409db0",
+  "apk_bytes": 11979340,
+  "apk_sha256": "52c79bebd262ee9720c829b50924ad1424ae12666d7895d225d205a591e8cccc",
   "tests": {
     "tests": 306,
     "failures": 0,
@@ -17,10 +17,10 @@
   },
   "signer_certificate_sha256": "09b135d967dfcb508ee835be592fea003ddc32d4d9a430e0bb90a4fa2a94d343",
   "build": "PASS",
-  "status": "public_beta08_published",
+  "status": "local_physical_device_tested_ready_for_publication",
   "working_name": "TV Home",
   "test_date": "2026-11-30",
-  "public_release_published": true,
+  "public_release_published": false,
   "github_publication_authorized": true,
   "latest_published_version": "0.1.0-beta08",
   "public_repository": "https://github.com/xDemensx/TV-Home",
@@ -28,91 +28,80 @@
   "physical_TV_install": true,
   "agent_physical_TV_install": true,
   "physical_device_connected_now": false,
-  "last_recorded_physical_install_version": "0.1.0-beta08",
+  "last_recorded_physical_install_version": "0.1.0-beta09",
   "release_changes": [
-    "Replace blank HDMI/AV pages with an explanation and focusable Refresh/System Settings actions when Android provides no passthrough inputs or the service fails.",
-    "Preserve custom input names, distinguish connected/standby/disconnected/unknown states, and refresh input changes through a callback registered only while the inputs page is visible; preserve focus by input/action key.",
-    "Restyle Updates with the shared dark two-column settings appearance, glyphs, light focused rows and scrollable long status/details.",
-    "Update download progress/status text in place instead of rebuilding focused action rows; retain cancel/check/download/install/back focus keys and save state.",
-    "Retain update trust checks and Android confirmation, with no new permissions, automatic downloads or background Home checks."
+    "Remove the duplicate Check for updates row from About; retain the single entry in the root Settings menu.",
+    "Retain About version information, preparation, licenses and privacy; updater behavior and trust checks are unchanged."
   ],
   "native_validation": {
     "status": "PASS",
-    "image": "Official Android TV 14 ARM64 API34, isolated read-only emulator",
-    "build_type": "debug APK with private instrumentation; update states simulated without downloads/install",
-    "geometry": {
-      "ui720": {
-        "size": "Physical size: 1280x720",
-        "density": "Physical density: 213"
+    "device": "Xiaomi TV Box Gen 3 (MiTV-AFMU0)",
+    "android": "14",
+    "version": "0.1.0-beta09",
+    "build_type": "Signed production APK",
+    "scope": "Targeted About/root Settings menu navigation, remaining About actions, opening the updates screen, upgrade/cold preservation and cleanup on Xiaomi. No download or update installer launched. No new emulator or full HDMI/media/weather/load regression run.",
+    "baseline_version": "0.1.0-beta08",
+    "device_phases": {
+      "baseline": {
+        "phase": "baseline",
+        "version": "0.1.0-beta08",
+        "wallpaper_file_count": 2,
+        "baseline_retained_on_device": true,
+        "status": "PASS"
       },
-      "ui1080": {
-        "size": "Physical size: 1280x720\nOverride size: 1920x1080",
-        "density": "Physical density: 213\nOverride density: 320"
+      "test": {
+        "phase": "test",
+        "version": "0.1.0-beta09",
+        "entry_preferences_preserved": true,
+        "entry_wallpaper_files_preserved": true,
+        "root_update_entry_count": 1,
+        "about_update_entry_absent": true,
+        "about_version_visible": true,
+        "about_three_actions_preserved": true,
+        "about_dpad_and_back_focus": true,
+        "preparation_licenses_privacy_open_and_return": true,
+        "root_update_entry_opens_updates": true,
+        "updates_no_download_or_install_clicked": true,
+        "updates_busy_check_cancelled": false,
+        "updates_back_focus_preserved": true,
+        "ui_test_preferences_preserved": true,
+        "ui_test_wallpaper_files_preserved": true,
+        "audio_grant_unchanged": true,
+        "owner_preferences_never_written": true,
+        "baseline_retained_on_device": true,
+        "status": "PASS"
+      },
+      "verify_cold": {
+        "phase": "verify_cold",
+        "version": "0.1.0-beta09",
+        "entry_preferences_preserved": true,
+        "entry_wallpaper_files_preserved": true,
+        "cold_restart_preferences_preserved": true,
+        "cold_restart_wallpaper_files_preserved": true,
+        "baseline_retained_on_device": true,
+        "status": "PASS"
+      },
+      "cleanup": {
+        "phase": "cleanup",
+        "version": "0.1.0-beta09",
+        "entry_preferences_preserved": true,
+        "entry_wallpaper_files_preserved": true,
+        "private_qa_artifacts_removed": true,
+        "status": "PASS"
       }
     },
-    "results": {
-      "ui720": {
-        "input_empty_fallback": true,
-        "real_passthrough_count": 0,
-        "qa_tuner_registered": true,
-        "non_passthrough_filtered": true,
-        "input_refresh_and_dpad": true,
-        "system_settings_intent_intercepted": true,
-        "input_callback_focus_preserved": true,
-        "input_observers_disposed": true,
-        "null_manager_simulation": true,
-        "manager_runtime_failure_simulation": true,
-        "real_hdmi_port_switching_tested": false,
-        "status": "PASS",
-        "device": "Official Android TV 14 ARM64 isolated read-only emulator",
-        "updates_idle_current_error_available_busy_ready_states": true,
-        "progress_view_identity_and_focus_retained": true,
-        "cancel_focus_and_back_actions": true,
-        "normal_and_economy_updates_ui": true,
-        "no_update_network_download_or_install_invoked": true
-      },
-      "ui1080": {
-        "input_empty_fallback": true,
-        "real_passthrough_count": 0,
-        "qa_tuner_registered": true,
-        "non_passthrough_filtered": true,
-        "input_refresh_and_dpad": true,
-        "system_settings_intent_intercepted": true,
-        "input_callback_focus_preserved": true,
-        "input_observers_disposed": true,
-        "null_manager_simulation": true,
-        "manager_runtime_failure_simulation": true,
-        "real_hdmi_port_switching_tested": false,
-        "status": "PASS",
-        "device": "Official Android TV 14 ARM64 isolated read-only emulator",
-        "updates_idle_current_error_available_busy_ready_states": true,
-        "progress_view_identity_and_focus_retained": true,
-        "cancel_focus_and_back_actions": true,
-        "normal_and_economy_updates_ui": true,
-        "no_update_network_download_or_install_invoked": true
-      }
-    },
-    "update_state_simulations_debug_only": true,
-    "context_simulations": "manager-null and RuntimeException on a temporary base Context wrapper only; restored immediately; no hidden-API bypass",
-    "temporary_qa_cleanup": {
-      "fixture_uninstalled": true,
-      "emulator_stopped": true,
-      "adb5039_stopped": true,
-      "no_listeners_5039_5554_5555": true
-    },
-    "real_hdmi_passthrough_switching_tested": false
+    "last_full_emulator_validation_version": "0.1.0-beta08"
   },
   "upgrade_validation": {
     "version_code_increased": true,
     "canonical_version_name_increased": true,
     "signature_v2_verified": true,
-    "signer_matches_beta07": true,
-    "beta07_to_beta08_ADB_replace_verified": true,
-    "preferences_wallpapers_and_original_economy_survived_upgrade_cold_start": true,
-    "in_app_update_install_cycle_for_beta08_tested": false,
-    "actual_GitHub_check_on_Xiaomi_completed": true,
-    "actual_GitHub_check_result": "up_to_date",
-    "beta07_policy_selects_published_beta08_with_verified_digest": true
+    "signer_matches_beta08": true,
+    "physical_install_for_beta09": true,
+    "in_app_update_install_cycle_for_beta09_tested": false,
+    "last_recorded_physical_install_version": "0.1.0-beta09",
+    "beta08_to_beta09_ADB_replace_verified": true,
+    "three_preference_stores_and_two_wallpaper_files_retained_after_upgrade_and_cold_start": true
   },
   "previous_local_trial": {
     "version": "0.1.0-beta06",
@@ -376,101 +365,37 @@
     ]
   },
   "known_limitations": [
-    "Beta08 is published as a public prerelease; physical HDMI passthrough switching remains untested because the Xiaomi exposes zero TV inputs.",
-    "Xiaomi reports zero TV inputs through Android TvInputManager. The fallback UI was verified; physical HDMI port switching on a television with registered passthrough inputs was not tested.",
-    "Updater available/downloading/ready/error states were simulated in debug on the emulator; the physical Xiaomi performed a real GitHub check without downloading or opening the installer.",
-    "The full previous media/weather/network/performance integration suite was not repeated; existing settings and two downloaded wallpaper files were verified unchanged across upgrade and cold restart."
+    "Beta09 is installed and targeted-tested on the authorized Xiaomi, but is not yet published. The latest public release remains beta08 until publication completes.",
+    "Native beta09 checks cover the About/root Settings menu and preservation through upgrade/cold restart on this Xiaomi. Prior full emulator/UI scenarios belong to beta08; no new beta09 emulator, full HDMI/media/weather/load or long-running resource regression was run.",
+    "The updates screen opened from root Settings and back focus was preserved; the GitHub check outcome was not asserted by this fixture. No APK download or in-app update installation cycle was started in beta09; the signed APK was installed through user-authorized ADB replace."
   ],
-  "physical_device_validation": {
-    "status": "PASS",
-    "version": "0.1.0-beta08",
-    "version_code": 8,
-    "device": "Xiaomi TV Box Gen 3 (MiTV-AFMU0)",
-    "android": "14",
-    "ui_size": "1920x1080",
-    "density": 320,
-    "from_version": "0.1.0-beta07",
-    "actual_home_component": "org.tvhome.launcher/com.gathin.tvhome.TclHomeActivity",
-    "home_unchanged": true,
-    "old_launcher_retained": true,
-    "system_settings_and_grants_unchanged": true,
-    "private_qa_artifacts_removed": true,
-    "fixture_removed": true,
-    "adb_disconnected_and_private_server_stopped": true,
-    "physical_hdmi_port_switching_tested": false,
-    "native_results": {
-      "baseline": {
-        "phase": "baseline",
-        "version": "0.1.0-beta07",
-        "wallpaper_file_count": 2,
-        "android_input_count": 0,
-        "android_passthrough_count": 0,
-        "input_enumeration_unavailable": false,
-        "baseline_retained_on_device": true,
-        "status": "PASS"
-      },
-      "test": {
-        "phase": "test",
-        "version": "0.1.0-beta08",
-        "entry_preferences_preserved": true,
-        "entry_wallpaper_files_preserved": true,
-        "android_input_count": 0,
-        "android_passthrough_count": 0,
-        "input_enumeration_unavailable": false,
-        "actual_input_list_or_empty_explanation": true,
-        "input_refresh_focus_retained": true,
-        "input_system_settings_intent_intercepted": true,
-        "input_dpad_and_back": true,
-        "updates_real_check_completed": true,
-        "updates_real_check_result": "up_to_date",
-        "updates_status_visible": true,
-        "updates_back_focus_retained": true,
-        "updates_dpad_and_back": true,
-        "updates_two_column_layout_and_version": true,
-        "updates_no_download_or_install_clicked": true,
-        "ui_test_preferences_preserved": true,
-        "ui_test_wallpaper_files_preserved": true,
-        "audio_grant_unchanged": true,
-        "owner_preferences_never_written": true,
-        "baseline_retained_on_device": true,
-        "status": "PASS"
-      },
-      "verify_cold": {
-        "phase": "verify_cold",
-        "version": "0.1.0-beta08",
-        "entry_preferences_preserved": true,
-        "entry_wallpaper_files_preserved": true,
-        "cold_restart_preferences_preserved": true,
-        "cold_restart_wallpaper_files_preserved": true,
-        "baseline_retained_on_device": true,
-        "status": "PASS"
-      },
-      "cleanup": {
-        "phase": "cleanup",
-        "version": "0.1.0-beta08",
-        "entry_preferences_preserved": true,
-        "entry_wallpaper_files_preserved": true,
-        "private_qa_artifacts_removed": true,
-        "status": "PASS"
-      }
-    },
-    "apk_sha256": "39fbda0965b43190e6b7f5e03699c7e537f7124b4bab7846ab60367d37409db0",
-    "installed_with_replace_and_data_retention": true
-  },
   "public_screenshots": {
-    "version": "0.1.0-beta08",
-    "updated_or_new_count": 2,
-    "gallery_count": 16,
-    "source": "Recent production beta08 captures on Xiaomi TV Box Gen 3, Android 14",
+    "version": "0.1.0-beta09",
+    "updated_or_new_count": 1,
+    "gallery_count": 17,
+    "source": "Reviewed direct production beta09 About capture on Xiaomi TV Box Gen 3, Android 14",
+    "files": [
+      "docs/screenshots/17-about.png"
+    ],
     "size": "1920x1080",
     "density": 320,
-    "personal_data_used": false
+    "personal_data_used": false,
+    "screenshot_sha256": "a20a2692b1db8e89bdbdf617ae80aaa76599b37957ca4c6a80873221d7bccfe3",
+    "previous_screenshot_update": {
+      "version": "0.1.0-beta08",
+      "updated_or_new_count": 2,
+      "gallery_count": 16,
+      "source": "Recent production beta08 captures on Xiaomi TV Box Gen 3, Android 14",
+      "size": "1920x1080",
+      "density": 320,
+      "personal_data_used": false
+    }
   },
   "previous_published_release": {
-    "version": "0.1.0-beta07",
-    "version_code": 7,
-    "apk_bytes": 11976312,
-    "apk_sha256": "796a878919d9d56ce0dc72071f229d3fd8efe1ae1147dbb2441b789c1e965d55",
+    "version": "0.1.0-beta08",
+    "version_code": 8,
+    "apk_bytes": 11979536,
+    "apk_sha256": "39fbda0965b43190e6b7f5e03699c7e537f7124b4bab7846ab60367d37409db0",
     "tests": {
       "tests": 306,
       "failures": 0,
@@ -483,10 +408,9 @@
       "Information": 129
     },
     "native_validation": {
-      "image": "Official Android TV 14 ARM64 / API 34, isolated read-only emulator",
-      "build_type": "debug APK and separate emulator-only instrumentation; release APK separately built and signature-verified",
       "status": "PASS",
-      "physical_device_work": false,
+      "image": "Official Android TV 14 ARM64 API34, isolated read-only emulator",
+      "build_type": "debug APK with private instrumentation; update states simulated without downloads/install",
       "geometry": {
         "ui720": {
           "size": "Physical size: 1280x720",
@@ -494,84 +418,108 @@
         },
         "ui1080": {
           "size": "Physical size: 1280x720\nOverride size: 1920x1080",
-          "density": "Physical density: 213\nOverride density: 320",
-          "model": "sdk_google_atv64_arm64",
-          "api": "34",
-          "abi": "arm64-v8a"
+          "density": "Physical density: 213\nOverride density: 320"
         }
       },
       "results": {
         "ui720": {
+          "input_empty_fallback": true,
+          "real_passthrough_count": 0,
+          "qa_tuner_registered": true,
+          "non_passthrough_filtered": true,
+          "input_refresh_and_dpad": true,
+          "system_settings_intent_intercepted": true,
+          "input_callback_focus_preserved": true,
+          "input_observers_disposed": true,
+          "null_manager_simulation": true,
+          "manager_runtime_failure_simulation": true,
+          "real_hdmi_port_switching_tested": false,
           "status": "PASS",
           "device": "Official Android TV 14 ARM64 isolated read-only emulator",
-          "six_actions_dpad_and_visible": true,
-          "continue_and_back_skip_without_grants": true,
-          "source_summary_focus_after_return": true,
-          "normal_and_economy_setup": true,
-          "central_wallpaper_menu": true,
-          "independent_picker_targets": true,
-          "rotation_and_dust_controls_connected": true,
-          "preferences_preserved": true,
-          "legacy_home_routes": true
+          "updates_idle_current_error_available_busy_ready_states": true,
+          "progress_view_identity_and_focus_retained": true,
+          "cancel_focus_and_back_actions": true,
+          "normal_and_economy_updates_ui": true,
+          "no_update_network_download_or_install_invoked": true
         },
         "ui1080": {
+          "input_empty_fallback": true,
+          "real_passthrough_count": 0,
+          "qa_tuner_registered": true,
+          "non_passthrough_filtered": true,
+          "input_refresh_and_dpad": true,
+          "system_settings_intent_intercepted": true,
+          "input_callback_focus_preserved": true,
+          "input_observers_disposed": true,
+          "null_manager_simulation": true,
+          "manager_runtime_failure_simulation": true,
+          "real_hdmi_port_switching_tested": false,
           "status": "PASS",
           "device": "Official Android TV 14 ARM64 isolated read-only emulator",
-          "six_actions_dpad_and_visible": true,
-          "continue_and_back_skip_without_grants": true,
-          "source_summary_focus_after_return": true,
-          "normal_and_economy_setup": true,
-          "central_wallpaper_menu": true,
-          "independent_picker_targets": true,
-          "rotation_and_dust_controls_connected": true,
-          "preferences_preserved": true,
-          "legacy_home_routes": true
+          "updates_idle_current_error_available_busy_ready_states": true,
+          "progress_view_identity_and_focus_retained": true,
+          "cancel_focus_and_back_actions": true,
+          "normal_and_economy_updates_ui": true,
+          "no_update_network_download_or_install_invoked": true
         }
       },
-      "setup_contextual_help_bounds_all_six_actions": true,
-      "setup_equalizer_help_visually_complete_720_and_1080": true,
+      "update_state_simulations_debug_only": true,
+      "context_simulations": "manager-null and RuntimeException on a temporary base Context wrapper only; restored immediately; no hidden-API bypass",
       "temporary_qa_cleanup": {
         "fixture_uninstalled": true,
-        "emulator_kill_acknowledged": true,
-        "adb5039_killed": true,
+        "emulator_stopped": true,
+        "adb5039_stopped": true,
         "no_listeners_5039_5554_5555": true
-      }
+      },
+      "real_hdmi_passthrough_switching_tested": false
     },
     "physical_device_validation": {
       "status": "PASS",
+      "version": "0.1.0-beta08",
+      "version_code": 8,
       "device": "Xiaomi TV Box Gen 3 (MiTV-AFMU0)",
       "android": "14",
-      "version": "0.1.0-beta07",
-      "version_code": 7,
       "ui_size": "1920x1080",
       "density": 320,
+      "from_version": "0.1.0-beta07",
       "actual_home_component": "org.tvhome.launcher/com.gathin.tvhome.TclHomeActivity",
       "home_unchanged": true,
       "old_launcher_retained": true,
-      "sleep_screensaver_and_animation_settings_unchanged": true,
-      "media_and_audio_grants_unchanged": true,
-      "qa_fixture_removed": true,
-      "private_device_qa_files_removed": true,
+      "system_settings_and_grants_unchanged": true,
+      "private_qa_artifacts_removed": true,
+      "fixture_removed": true,
+      "adb_disconnected_and_private_server_stopped": true,
+      "physical_hdmi_port_switching_tested": false,
       "native_results": {
         "baseline": {
           "phase": "baseline",
-          "version": "0.1.0-beta06",
-          "status": "PASS",
+          "version": "0.1.0-beta07",
           "wallpaper_file_count": 2,
-          "baseline_retained_on_device": true
+          "android_input_count": 0,
+          "android_passthrough_count": 0,
+          "input_enumeration_unavailable": false,
+          "baseline_retained_on_device": true,
+          "status": "PASS"
         },
         "test": {
           "phase": "test",
-          "version": "0.1.0-beta07",
+          "version": "0.1.0-beta08",
           "entry_preferences_preserved": true,
           "entry_wallpaper_files_preserved": true,
-          "setup_six_actions_dpad_and_bounds": true,
-          "setup_continue_back_without_grants": true,
-          "source_picker_return_focus_and_status": true,
-          "central_wallpaper_menu": true,
-          "independent_picker_targets": true,
-          "legacy_home_routes": true,
-          "rotation_dust_controls_present_without_changes": true,
+          "android_input_count": 0,
+          "android_passthrough_count": 0,
+          "input_enumeration_unavailable": false,
+          "actual_input_list_or_empty_explanation": true,
+          "input_refresh_focus_retained": true,
+          "input_system_settings_intent_intercepted": true,
+          "input_dpad_and_back": true,
+          "updates_real_check_completed": true,
+          "updates_real_check_result": "up_to_date",
+          "updates_status_visible": true,
+          "updates_back_focus_retained": true,
+          "updates_dpad_and_back": true,
+          "updates_two_column_layout_and_version": true,
+          "updates_no_download_or_install_clicked": true,
           "ui_test_preferences_preserved": true,
           "ui_test_wallpaper_files_preserved": true,
           "audio_grant_unchanged": true,
@@ -581,7 +529,7 @@
         },
         "verify_cold": {
           "phase": "verify_cold",
-          "version": "0.1.0-beta07",
+          "version": "0.1.0-beta08",
           "entry_preferences_preserved": true,
           "entry_wallpaper_files_preserved": true,
           "cold_restart_preferences_preserved": true,
@@ -591,48 +539,34 @@
         },
         "cleanup": {
           "phase": "cleanup",
-          "version": "0.1.0-beta07",
+          "version": "0.1.0-beta08",
           "entry_preferences_preserved": true,
           "entry_wallpaper_files_preserved": true,
           "private_qa_artifacts_removed": true,
           "status": "PASS"
         }
       },
-      "adb_disconnected_and_private_server_stopped": true,
-      "apk_sha256": "796a878919d9d56ce0dc72071f229d3fd8efe1ae1147dbb2441b789c1e965d55",
-      "installed_with_replace_and_data_retention": true,
-      "from_version": "0.1.0-beta06"
-    },
-    "upgrade_validation": {
-      "version_code_increased": true,
-      "canonical_version_name_increased": true,
-      "signature_v2_verified": true,
-      "signer_matches_beta06": true,
-      "physical_install_for_beta07": true,
-      "in_app_update_cycle_for_beta07_tested": false,
-      "last_recorded_physical_install_version": "0.1.0-beta07",
-      "beta06_to_beta07_ADB_replace_verified": true,
-      "preferences_and_wallpaper_files_survived_upgrade_and_cold_start": true,
-      "beta03_policy_selects_published_beta07_with_verified_digest": true
+      "apk_sha256": "39fbda0965b43190e6b7f5e03699c7e537f7124b4bab7846ab60367d37409db0",
+      "installed_with_replace_and_data_retention": true
     },
     "publication": {
-      "release_id": 463143583,
-      "tag": "v0.1.0-beta07",
-      "published_at": "2026-11-30T09:26:47Z",
+      "release_id": 463190480,
+      "tag": "v0.1.0-beta08",
+      "published_at": "2026-11-30T10:09:45Z",
       "draft": false,
       "prerelease": true,
-      "source_commit": "7918242d90031b5173df60425150758065e784bc",
-      "source_files": 405,
+      "source_commit": "82c974e236769a8a7e11788a6e38e9a68c258117",
+      "source_files": 407,
       "source_archive_matches_tag_tree": true,
       "all_five_asset_sha256_and_anonymous_downloads_verified": true,
       "asset_sha256": {
-        "RELEASE.txt": "7b8bd6f9f8b12eb3bc2bf4d8e9534d8ae95e65c949bf34fd5619dbd542b47f5c",
-        "SHA256SUMS.txt": "6903147800497dca235792b593c3cd83cd8d8a64a771424b74e6fe2602a3a7dc",
-        "TVHome-0.1.0-beta07-screenshots.zip": "5305c6669a0a64a0fb5d85b0a5146c2d9edc5831c0bf1b9e7e55cf78659dc83d",
-        "TVHome-0.1.0-beta07-source.zip": "48052f5cd4a0e3b5935ed64b9e0a6af9c011e447d38800c1c516f558cecdc102",
-        "TVHome-0.1.0-beta07.apk": "796a878919d9d56ce0dc72071f229d3fd8efe1ae1147dbb2441b789c1e965d55"
+        "RELEASE.txt": "71ec98783a24754e31cca36ca45030dea4140626a992a21772caef6d0abb6950",
+        "SHA256SUMS.txt": "60e881dc7400df6a67d11c8d2f32692c17ed79fc2e740017cf880c7173befe9e",
+        "TVHome-0.1.0-beta08-screenshots.zip": "5a156fc83dbd3bc2fe72ac98f25ce42d47c5ff5e4d0ddfcd596d0ba9d75c67c2",
+        "TVHome-0.1.0-beta08-source.zip": "601a8a32792c00bb3244aced822fc2a63f2a71d678a53fca704c686c51f95a0a",
+        "TVHome-0.1.0-beta08.apk": "39fbda0965b43190e6b7f5e03699c7e537f7124b4bab7846ab60367d37409db0"
       },
-      "source_snapshot_note": "The release source archive is the frozen source-commit snapshot; publication verification metadata is recorded in a later documentation-only commit."
+      "source_snapshot_note": "The release source archive is the frozen source-commit snapshot; publication verification metadata is recorded afterward in a documentation-only commit."
     }
   },
   "public_branding": {
@@ -641,23 +575,24 @@
     "manufacturer_specific_display_names": false,
     "scope": "Android TV / Google TV televisions and set-top boxes, Android 8.0+"
   },
-  "publication": {
-    "release_id": 463190480,
-    "tag": "v0.1.0-beta08",
-    "published_at": "2026-11-30T10:09:45Z",
-    "draft": false,
-    "prerelease": true,
-    "source_commit": "82c974e236769a8a7e11788a6e38e9a68c258117",
-    "source_files": 407,
-    "source_archive_matches_tag_tree": true,
-    "all_five_asset_sha256_and_anonymous_downloads_verified": true,
-    "asset_sha256": {
-      "RELEASE.txt": "71ec98783a24754e31cca36ca45030dea4140626a992a21772caef6d0abb6950",
-      "SHA256SUMS.txt": "60e881dc7400df6a67d11c8d2f32692c17ed79fc2e740017cf880c7173befe9e",
-      "TVHome-0.1.0-beta08-screenshots.zip": "5a156fc83dbd3bc2fe72ac98f25ce42d47c5ff5e4d0ddfcd596d0ba9d75c67c2",
-      "TVHome-0.1.0-beta08-source.zip": "601a8a32792c00bb3244aced822fc2a63f2a71d678a53fca704c686c51f95a0a",
-      "TVHome-0.1.0-beta08.apk": "39fbda0965b43190e6b7f5e03699c7e537f7124b4bab7846ab60367d37409db0"
-    },
-    "source_snapshot_note": "The release source archive is the frozen source-commit snapshot; publication verification metadata is recorded afterward in a documentation-only commit."
+  "physical_device_validation": {
+    "status": "PASS",
+    "version": "0.1.0-beta09",
+    "code": 9,
+    "device": "Xiaomi TV Box Gen 3 (MiTV-AFMU0)",
+    "android": "14",
+    "from_version": "0.1.0-beta08",
+    "installed_with_replace_and_data_retention": true,
+    "apk_sha256": "52c79bebd262ee9720c829b50924ad1424ae12666d7895d225d205a591e8cccc",
+    "home_unchanged": true,
+    "old_launcher_retained": true,
+    "system_settings_and_grants_unchanged": true,
+    "fixture_removed": true,
+    "private_qa_artifacts_removed": true,
+    "ui_size": "1920x1080",
+    "density": 320,
+    "adb_disconnected_and_private_server_stopped": true,
+    "actual_home_component": "org.tvhome.launcher/com.gathin.tvhome.TclHomeActivity",
+    "home_resolution_fingerprint_unchanged": true
   }
 }

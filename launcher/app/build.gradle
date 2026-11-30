@@ -10,8 +10,8 @@ android {
         applicationId 'org.tvhome.launcher'
         minSdk 26
         targetSdk 34
-        versionCode 8
-        versionName '0.1.0-beta08'
+        versionCode 9
+        versionName '0.1.0-beta09'
         buildConfigField 'boolean', 'PUBLIC_EDITION', 'true'
     }
 

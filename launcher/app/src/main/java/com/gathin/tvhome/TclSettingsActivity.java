@@ -125,7 +125,6 @@ public final class TclSettingsActivity extends Activity {
             row("Доступ к музыке","Разрешить управление выбранным медиаплеером",SettingsGlyph.LOCK,()->PublicSetupActivity.mediaAccess(this));
             row("Эквалайзер",VisualizationAccess.summary(this),SettingsGlyph.MUSIC,()->VisualizationAccess.request(this));break;
         case "about":title="TV Home";description="Предварительная версия "+BuildConfig.VERSION_NAME+" для Android TV / Google TV";
-            row("Проверка обновлений","GitHub · TV Home",SettingsGlyph.SETTINGS,()->startActivity(new Intent(this,UpdatesActivity.class)));
             row("Подготовка приложения","Домашний экран, музыка и погода",SettingsGlyph.SETTINGS,()->startActivity(new Intent(this,PublicSetupActivity.class)));
             row("Лицензии и авторы","Код, шрифты, значки и фотографии",SettingsGlyph.LOCK,()->startActivity(new Intent(this,PublicNoticesActivity.class)));
             row("Конфиденциальность","Что хранится на телевизоре и какие запросы отправляются",SettingsGlyph.LOCK,()->startActivity(new Intent(this,PublicNoticesActivity.class).putExtra("document","privacy")));break;
