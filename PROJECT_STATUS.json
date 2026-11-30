@@ -17,14 +17,14 @@
   },
   "signer_certificate_sha256": "09b135d967dfcb508ee835be592fea003ddc32d4d9a430e0bb90a4fa2a94d343",
   "build": "PASS",
-  "status": "emulator_verified_ready_for_publication",
+  "status": "published_prerelease_emulator_verified",
   "working_name": "DM Launcher",
   "test_date": "2026-11-30",
-  "public_release_published": false,
+  "public_release_published": true,
   "github_publication_authorized": true,
-  "latest_published_version": "0.1.0-beta09",
+  "latest_published_version": "0.1.0-beta10",
   "public_repository": "https://github.com/xDemensx/TV-Home",
-  "latest_public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta09",
+  "latest_public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta10",
   "physical_TV_install": false,
   "agent_physical_TV_install": false,
   "physical_device_connected_now": false,
@@ -146,7 +146,11 @@
     "in_app_update_install_cycle_for_beta10_tested": false,
     "beta09_to_beta10_signed_ADB_replace_on_emulator_verified": true,
     "current_emulator_preferences_preserved": true,
-    "downloaded_wallpaper_retention_on_beta10_tested": false
+    "downloaded_wallpaper_retention_on_beta10_tested": false,
+    "published_metadata_verified_against_frozen_beta09_policy": true,
+    "legacy_api_http_200_without_redirect": true,
+    "frozen_beta09_selects_legacy_alias_with_correct_digest": true,
+    "beta10_prefers_branded_asset_with_correct_digest": true
   },
   "previous_local_trial": {
     "version": "0.1.0-beta06",
@@ -413,7 +417,7 @@
     "Beta10 is tested on the official Android TV 14 ARM64 emulator only; the physical Xiaomi still has beta09.",
     "Full previous media, weather, HDMI and long-running resource scenarios were not repeated for the branding change.",
     "The emulator retained its existing demonstration preferences; it had zero downloaded wallpaper files. This does not certify physical-device or loaded-wallpaper preservation in beta10.",
-    "The native UI test opened the updates screen without downloading or installing an update. Publication metadata compatibility will be checked separately against the frozen beta09 updater."
+    "The native UI test opened the updates screen without downloading or installing an update. Published release metadata was verified against the frozen beta09 and current beta10 policies, but this is not an in-app OTA installation test."
   ],
   "public_screenshots": {
     "version": "0.1.0-beta10",
@@ -806,7 +810,7 @@
   "planned_branding": {
     "chosen_name": "DM Launcher",
     "chosen_by_owner_on": "2026-11-30",
-    "status": "applied_and_emulator_verified_ready_for_publication",
+    "status": "applied_published_and_emulator_verified",
     "previous_name": "TV Home",
     "icon_concept_count": 3,
     "concepts": [
@@ -816,9 +820,46 @@
     ],
     "concept_preview": "dist/branding/DM-Launcher-icon-concepts-v1.png",
     "public_display_name_changed_in_app": true,
-    "published_and_installed_display_name": "TV Home",
-    "published_and_installed_version": "0.1.0-beta09",
     "package_and_signer_change_planned": false,
-    "selected_variant": 1
-  }
+    "selected_variant": 1,
+    "published_display_name": "DM Launcher",
+    "published_version": "0.1.0-beta10",
+    "last_physical_install_display_name": "TV Home",
+    "last_physical_install_version": "0.1.0-beta09"
+  },
+  "publication": {
+    "status": "PASS",
+    "release_id": 463288594,
+    "tag": "v0.1.0-beta10",
+    "published_at": "2026-11-30T11:39:39Z",
+    "draft": false,
+    "prerelease": true,
+    "asset_count": 5,
+    "asset_sha256": {
+      "DM-Launcher-0.1.0-beta10-source.zip": "2a88cad690138d08e854e388a23d66770ab4194339f7b67ef12d722dd8718cd3",
+      "DM-Launcher-0.1.0-beta10.apk": "5d75117abc25f2a17d3d100154ec732738caa094fe60cea08e439a0a762e63ee",
+      "RELEASE.txt": "4f992efb25beed41d89b4b1392ee6d69bbaa833eb1f6cfe378fbb9194c734038",
+      "SHA256SUMS.txt": "9d7aa0e5bc73e1a2e471114593444e55e7e8dd3017f6296d4add3d95a24e5dd3",
+      "TVHome-0.1.0-beta10.apk": "5d75117abc25f2a17d3d100154ec732738caa094fe60cea08e439a0a762e63ee"
+    },
+    "all_five_asset_sha256_and_anonymous_downloads_verified": true,
+    "legacy_api_http_200_without_redirect": true,
+    "legacy_and_branded_apk_byte_identical": true,
+    "frozen_beta09_selects_legacy_beta10_alias_with_correct_digest": true,
+    "beta10_policy_prefers_branded_asset_with_correct_digest": true,
+    "beta10_has_no_newer_release": true,
+    "physical_in_app_OTA_install_tested": false,
+    "source_commit": "2b22ee34b7f39cfdb1b49f142e2a68db9e3d6ef0",
+    "tree": "924041fd058fa82c5f7038c524036157d1bb6c39",
+    "source_files": 425,
+    "source_archive_matches_tag_tree": true,
+    "release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta10",
+    "tag_commit_verified": true,
+    "source_snapshot_note": "The source ZIP is frozen at the release tag commit. Later main commits record publication verification as documentation only; published assets remain unchanged.",
+    "repository_description_rebranded": true,
+    "repository_social_preview_rebranded": true,
+    "repository_slug": "TV-Home"
+  },
+  "source_archive_bytes": 18682154,
+  "source_archive_sha256": "2a88cad690138d08e854e388a23d66770ab4194339f7b67ef12d722dd8718cd3"
 }
