@@ -17,12 +17,18 @@ public final class TclSettingsActivity extends Activity {
     private int focused;
     private boolean animatePage,firstResume=true;
     private int pageDirection=1;
+    private final android.os.Handler maintenanceResults=new android.os.Handler(android.os.Looper.getMainLooper());
+    private final java.util.concurrent.ExecutorService maintenance=java.util.concurrent.Executors.newSingleThreadExecutor();
+    private PerformanceSnapshot performance;
+    private boolean maintenanceBusy;
+    private long maintenanceGeneration;
+    private String maintenanceStatus="Показатели обновляются по запросу";
     private static final int WHITE=0xffedf2f8,MUTED=0xffaab6c2;
     private static final class Row {
         String title,summary,font,previewPack;int glyph;Drawable icon;Boolean toggle,checked;Runnable action;
         Row(String t,String s,int g,Runnable a){title=t;summary=s;glyph=g;action=a;}
     }
-    @Override public void onCreate(Bundle state){super.onCreate(state);prefs=PhotoBackdrop.prefs(this);page=getIntent().getStringExtra("page");if(page==null)page="root";targetPackage=getIntent().getStringExtra("package");if(targetPackage==null)targetPackage="";render();}
+    @Override public void onCreate(Bundle state){super.onCreate(state);prefs=PhotoBackdrop.prefs(this);page=getIntent().getStringExtra("page");if(page==null)page="root";targetPackage=getIntent().getStringExtra("package");if(targetPackage==null)targetPackage="";render();if(page.equals("performance"))requestPerformance(false);}
     private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
     private TextView text(String value,int size,int color,int weight){TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(color);t.setTypeface(TclTypography.face(this,"system",weight));return t;}
     private GradientDrawable shape(int color,int radius){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(radius));return d;}
@@ -30,7 +36,7 @@ public final class TclSettingsActivity extends Activity {
     private void category(String name,String summary,int icon,String route){row(name,summary,icon,()->open(route));}
     private void toggle(String name,String summary,int icon,String key,boolean initial){Row r=row(name,summary,icon,()->{prefs.edit().putBoolean(key,!prefs.getBoolean(key,initial)).apply();render();});r.toggle=prefs.getBoolean(key,initial);}
     private String seconds(int n){return n<60?n+" сек":n/60+" мин";}
-    private void open(String route){focusByPage.put(page,focused);history.push(page);page=route;animatePage=true;pageDirection=1;render();}
+    private void open(String route){focusByPage.put(page,focused);history.push(page);page=route;animatePage=true;pageDirection=1;render();if(page.equals("performance"))requestPerformance(false);}
     private void choice(String heading,String key,int fallback,int[] values,String[] labels){
         String route="choice:"+key;
         builders.put(route,()->{title=heading;description="Выберите подходящее значение";for(int i=0;i<values.length;i++){final int value=values[i];Row r=row(labels[i],"",SettingsGlyph.SETTINGS,()->{prefs.edit().putInt(key,value).apply();onBackPressed();});r.checked=prefs.getInt(key,fallback)==value;}});open(route);
@@ -47,14 +53,15 @@ public final class TclSettingsActivity extends Activity {
         if(builders.containsKey(page)){builders.get(page).run();return;}
         switch(page){
         case "root":
-            category("Главный экран","Шрифт, фон и видимость элементов",SettingsGlyph.HOME,"home");
+            category("Главный экран","Шрифт и видимость элементов",SettingsGlyph.HOME,"home");
             category("Обои","Главный экран и скринсейвер",SettingsGlyph.PICTURE,"live");
             category("Пак иконок",IconPacks.label(this),SettingsGlyph.APPS,"icons");
             row("Размер значков",prefs.getInt("dock_icon_scale",100)+"%",SettingsGlyph.DOCK,this::iconSize);
-            category("Скринсейвер","Шрифт, часы, погода и смена обоев",9,"saver");
+            category("Скринсейвер","Запуск, шрифт, часы и погода",9,"saver");
             category("Приложения в доке",dockPackages().size()+" приложений",SettingsGlyph.APPS,"dock");
             category("Входы HDMI / AV","Подключённые устройства",SettingsGlyph.INPUT,"inputs");
             category("Мини-плеер",MediaSourcePrefs.summary(this),SettingsGlyph.MUSIC,"media");
+            category("Производительность",PerformancePrefs.economy(this)?"Экономный режим включён":"Режим, память и собственный кэш",SettingsGlyph.SETTINGS,"performance");
             row("Город погоды",WeatherLocation.summary(this),10,()->startActivity(new Intent(this,WeatherCityPickerActivity.class)));
             row("Проверка обновлений","GitHub · TV Home",SettingsGlyph.SETTINGS,()->startActivity(new Intent(this,UpdatesActivity.class)));
             category("О приложении","TV Home · "+BuildConfig.VERSION_NAME,SettingsGlyph.SETTINGS,"about");
@@ -65,22 +72,19 @@ public final class TclSettingsActivity extends Activity {
             category("Пак иконок",IconPacks.label(this),SettingsGlyph.APPS,"icons");
             row("Размер значков",prefs.getInt("dock_icon_scale",100)+"%",SettingsGlyph.DOCK,this::iconSize);
             row("Шрифт главного экрана",TclTypography.label(prefs.getString("main_font","system")),11,()->fonts("main_font","Шрифт главного экрана"));
-            category("Обои",ordinaryWallpaperTitle(false),SettingsGlyph.PICTURE,"home-wallpapers");
-            row("Смена обоев",prefs.getInt("home_rotation",0)==0?"Не менять автоматически":seconds(prefs.getInt("home_rotation",0)),SettingsGlyph.PICTURE,()->choice("Смена фона","home_rotation",0,new int[]{0,300,900,1800},new String[]{"Не менять автоматически","Каждые 5 минут","Каждые 15 минут","Каждые 30 минут"}));
             toggle("Док приложений","Показывать приложения в нижнем доке",SettingsGlyph.DOCK,"app_dock",true);
             toggle("Нижняя панель","Быстрый доступ к приложениям и настройкам",SettingsGlyph.PANEL,"utility_bar",false);
             toggle("Мини-плеер","Текущий трек и управление воспроизведением",SettingsGlyph.MUSIC,"player",true);
             category("Приложения в доке","Добавить или убрать приложения",SettingsGlyph.APPS,"dock");break;
+        case "performance":buildPerformancePage();break;
         case "saver":title="Скринсейвер";description="Часы, погода и оформление заставки";
             toggle("Включить скринсейвер","Запускать после бездействия на главном экране",9,"saver_enabled",true);
             row("Шрифт скринсейвера",TclTypography.label(prefs.getString("saver_font","system")),11,()->fonts("saver_font","Шрифт скринсейвера"));
             row("Начинать через",prefs.getInt("saver_delay",5)+" мин",9,()->choice("Задержка запуска","saver_delay",5,new int[]{1,2,5,10,15,30},new String[]{"1 минута","2 минуты","5 минут","10 минут","15 минут","30 минут"}));
-            row("Смена обычных обоев",prefs.getInt("saver_rotation",60)==0?"Не менять автоматически":seconds(prefs.getInt("saver_rotation",60)),SettingsGlyph.PICTURE,()->choice("Смена обоев","saver_rotation",60,new int[]{0,30,60,180,300,600},new String[]{"Не менять автоматически","30 секунд","1 минута","3 минуты","5 минут","10 минут"}));
             toggle("Часы и дата","Показывать текущее время и дату",9,"saver_clock",true);
             toggle("Погода","",10,"saver_weather",true);
             toggle("Музыка","Показывать текущий трек только во время воспроизведения",SettingsGlyph.MUSIC,"saver_music",true);
             row("Затемнение",prefs.getInt("saver_dim",25)+"%",10,()->choice("Затемнение","saver_dim",25,new int[]{0,15,25,40,60,80},new String[]{"Без затемнения","15%","25%","40%","60%","80%"}));
-            category("Обои",liveSummary(true),SettingsGlyph.PICTURE,"live-saver");
             row("Предпросмотр","Посмотреть скринсейвер сейчас",9,()->startActivity(new Intent(this,AmbientActivity.class)));
             row("Системный скринсейвер","Настройки заставки Android TV",SettingsGlyph.SETTINGS,()->system(Settings.ACTION_DREAM_SETTINGS));break;
         case "live":title="Обои";description="Фоны главного экрана и скринсейвера выбираются независимо. Дополнительные фотографии можно загрузить из выбранного источника.";
@@ -121,6 +125,52 @@ public final class TclSettingsActivity extends Activity {
             }break;
         }
     }
+    private String measured(long value){return PerformanceSnapshot.size(this,value);}
+    private void buildPerformancePage(){
+        title="Производительность";
+        description="Экономный режим: обои до 720p, без автосмены, эффектов, эквалайзера и волны прогресса. Музыка и погода работают. Очистка сохраняет обои и настройки. Показатели приблизительные, обновляются по запросу.";
+        Row mode=row("Экономный режим","Статичный фон, без эффектов и эквалайзера",SettingsGlyph.SETTINGS,()->{
+            PerformancePrefs.setEconomy(this,!PerformancePrefs.economy(this));
+            maintenanceStatus=PerformancePrefs.economy(this)?"Экономный режим включён. Ваше оформление сохранено.":"Обычный режим: прежнее оформление восстановлено.";
+            render();requestPerformance(false);
+        });mode.toggle=PerformancePrefs.economy(this);
+        if(performance!=null){
+            row("ОЗУ устройства","Доступно "+measured(performance.availableRam)+" из "+measured(performance.totalRam)+(performance.lowMemory?" · Android сообщает о нехватке":""),SettingsGlyph.SETTINGS,null);
+            row("Память TV Home","Примерно "+measured(performance.appPss),SettingsGlyph.HOME,null);
+            row("Свободное место",measured(performance.availableStorage)+" из "+measured(performance.totalStorage),SettingsGlyph.SETTINGS,null);
+            row("Собственный кэш","Изображения в памяти: "+measured(performance.imageCacheBytes)+" · временные файлы: "+(performance.cacheIncomplete?"не менее ":"")+measured(performance.cacheBytes),SettingsGlyph.PICTURE,null);
+        }else{
+            // Keep action positions stable while the first asynchronous snapshot is being read.
+            // Otherwise a focused cache button can become a non-focusable statistic row.
+            String waiting=maintenanceBusy?"Читаем показатели…":"Обновите показатели";
+            row("ОЗУ устройства",waiting,SettingsGlyph.SETTINGS,null);
+            row("Память TV Home",waiting,SettingsGlyph.HOME,null);
+            row("Свободное место",waiting,SettingsGlyph.SETTINGS,null);
+            row("Собственный кэш",waiting,SettingsGlyph.PICTURE,null);
+        }
+        row("Обновить показатели",maintenanceStatus,SettingsGlyph.SETTINGS,()->requestPerformance(false));
+        row("Очистить кэш TV Home","Изображения и временные файлы; обои и настройки сохранятся",SettingsGlyph.PICTURE,()->requestPerformance(true));
+        row("Приложения телевизора","Закрытие и удаление — в системных настройках Android",SettingsGlyph.APPS,()->system(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS));
+        row("Память телевизора","Управление местом в системных настройках",SettingsGlyph.SETTINGS,()->system(Settings.ACTION_INTERNAL_STORAGE_SETTINGS));
+    }
+    private void requestPerformance(boolean clear){
+        if(maintenanceBusy)return;
+        maintenanceBusy=true;long token=++maintenanceGeneration;
+        Context application=getApplicationContext();
+        if(clear){PerformancePrefs.clearImageCaches();maintenanceStatus="Очищаем собственный кэш…";}
+        else maintenanceStatus="Читаем показатели…";
+        if(page.equals("performance"))render();
+        maintenance.execute(()->{
+            PerformanceSnapshot snapshot=null;String message;
+            try{
+                OwnCache.Result removed=clear?OwnCache.clear(application.getCacheDir()):null;
+                snapshot=PerformanceSnapshot.read(application);
+                message=clear?"Кэши изображений сброшены; удалено "+PerformanceSnapshot.size(application,removed.bytes)+(removed.incomplete?". Часть файлов осталась.":" временных файлов."):"Снимок обновлён. Постоянного мониторинга нет.";
+            }catch(Exception failure){message="Не удалось прочитать или очистить кэш. Можно повторить.";}
+            final PerformanceSnapshot ready=snapshot;final String status=message;
+            maintenanceResults.post(()->{if(isDestroyed()||token!=maintenanceGeneration)return;maintenanceBusy=false;performance=ready;maintenanceStatus=status;if(page.equals("performance"))render();});
+        });
+    }
     private String ordinaryWallpaperTitle(boolean ambient){
         org.json.JSONArray photos=PhotoBackdrop.catalog(this,ambient);
         int selected=Math.max(0,Math.min(photos.length()-1,prefs.getInt(PhotoBackdrop.selectionKey(ambient),0)));
@@ -153,17 +203,18 @@ public final class TclSettingsActivity extends Activity {
         open(route);
     }
     private void buildHomeWallpaperPage(){
-        title="Обои главного экрана";description="Стандартные фотографии и изображения из выбранного источника.";
+        title="Обои главного экрана";description="Выберите фотографию и настройте её автоматическую смену.";
         row("Выбрать обои",ordinaryWallpaperTitle(false)+" · "+PhotoBackdrop.catalog(this,false).length()+" фото",SettingsGlyph.PICTURE,
             ()->startActivity(new Intent(this,WallpaperPickerActivity.class).putExtra(WallpaperPickerActivity.EXTRA_AMBIENT,false)));
-        row("Источники обоев",WallpaperSources.summary(this),SettingsGlyph.PICTURE,()->startActivity(new Intent(this,WallpaperSourcesActivity.class)));
+        row("Смена обоев",prefs.getInt("home_rotation",0)==0?"Не менять автоматически":seconds(prefs.getInt("home_rotation",0)),SettingsGlyph.PICTURE,()->choice("Смена фона","home_rotation",0,new int[]{0,300,900,1800},new String[]{"Не менять автоматически","Каждые 5 минут","Каждые 15 минут","Каждые 30 минут"}));
     }
     private void buildLivePage(boolean ambient){
         if(!ambient){buildHomeWallpaperPage();return;}
-        title="Обои скринсейвера";description="Выберите статичный фон. Главный экран и скринсейвер сохраняют свои фотографии отдельно.";
+        title="Обои скринсейвера";description="Фотографии, интервал смены и эффект перехода. Главный экран и скринсейвер сохраняют свои обои отдельно.";
         row("Выбрать обои",ordinaryWallpaperTitle(true)+" · "+PhotoBackdrop.catalog(this,true).length()+" фото",SettingsGlyph.PICTURE,
             ()->startActivity(new Intent(this,WallpaperPickerActivity.class).putExtra(WallpaperPickerActivity.EXTRA_AMBIENT,true)));
-        row("Источники обоев",WallpaperSources.summary(this),SettingsGlyph.PICTURE,()->startActivity(new Intent(this,WallpaperSourcesActivity.class)));
+        row("Смена обычных обоев",prefs.getInt("saver_rotation",60)==0?"Не менять автоматически":seconds(prefs.getInt("saver_rotation",60)),SettingsGlyph.PICTURE,()->choice("Смена обоев","saver_rotation",60,new int[]{0,30,60,180,300,600},new String[]{"Не менять автоматически","30 секунд","1 минута","3 минуты","5 минут","10 минут"}));
+        toggle("Эффект рассыпания","При смене обоев скринсейвера",SettingsGlyph.PICTURE,DustTransitionView.PREFERENCE,true);
         row("Предпросмотр","Посмотреть скринсейвер сейчас",9,()->startActivity(new Intent(this,AmbientActivity.class)));
     }
     private void render(){
@@ -171,7 +222,7 @@ public final class TclSettingsActivity extends Activity {
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.HORIZONTAL);root.setBackgroundColor(0xff101419);root.setPadding(dp(48),dp(30),dp(42),dp(30));root.setClipChildren(false);
         LinearLayout heading=new LinearLayout(this);heading.setOrientation(LinearLayout.VERTICAL);heading.setPadding(dp(8),dp(38),dp(36),0);root.addView(heading,new LinearLayout.LayoutParams(dp(300),-1));
         TextView back=text("‹  Настройки",13,MUTED,400);back.setPadding(0,0,0,dp(22));heading.addView(back);back.setOnClickListener(v->onBackPressed());
-        TextView name=text(title,32,WHITE,500);heading.addView(name,new LinearLayout.LayoutParams(-1,-2));
+        TextView name=text(title,page.equals("performance")?24:32,WHITE,500);heading.addView(name,new LinearLayout.LayoutParams(-1,-2));
         TextView caption=text(description,14,MUTED,400);caption.setLineSpacing(dp(4),1);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-1,-2);cp.topMargin=dp(18);heading.addView(caption,cp);
         ScrollView scroll=new ScrollView(this);scroll.setClipToPadding(false);scroll.setClipChildren(false);scroll.setVerticalScrollBarEnabled(false);root.addView(scroll,new LinearLayout.LayoutParams(0,-1,1));
         LinearLayout list=new LinearLayout(this);list.setOrientation(LinearLayout.VERTICAL);list.setPadding(dp(6),dp(6),dp(6),dp(6));list.setClipChildren(false);scroll.addView(list);
@@ -200,12 +251,13 @@ public final class TclSettingsActivity extends Activity {
             if(r.action!=null)item.setOnClickListener(v->{focused=index;focusByPage.put(page,index);r.action.run();});if(i==focused&&r.action!=null)focusView=item;
         }
         setContentView(root);
-        if(animatePage){scroll.setAlpha(0);scroll.setTranslationX(dp(10)*pageDirection);scroll.animate().alpha(1).translationX(0).setDuration(170).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();animatePage=false;}
+        if(animatePage&&!PerformancePrefs.economy(this)){scroll.setAlpha(0);scroll.setTranslationX(dp(10)*pageDirection);scroll.animate().alpha(1).translationX(0).setDuration(170).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();}animatePage=false;
         View selected=focusView;if(selected!=null)selected.post(selected::requestFocus);
     }
     private void animateFocus(LinearLayout row,boolean focused,TextView title,TextView summary,ImageView icon,TextView arrow){
         Object prior=row.getTag();if(prior instanceof android.animation.ValueAnimator)((android.animation.ValueAnimator)prior).cancel();
         GradientDrawable background=(GradientDrawable)row.getBackground();int from=background.getColor()==null?0:background.getColor().getDefaultColor();int to=focused?0xffdce8ee:0;
+        if(PerformancePrefs.economy(this)){background.setColor(to);title.setTextColor(focused?0xff121b22:WHITE);summary.setTextColor(focused?0xff3e505d:MUTED);if(icon!=null)icon.setColorFilter(focused?0xff16232e:WHITE);if(arrow!=null)arrow.setTextColor(focused?0xff253945:MUTED);row.animate().cancel();row.setTranslationX(focused?dp(2):0);row.setTag(null);return;}
         int titleFrom=title.getCurrentTextColor(),summaryFrom=summary.getCurrentTextColor();
         android.animation.ArgbEvaluator blend=new android.animation.ArgbEvaluator();android.animation.ValueAnimator motion=android.animation.ValueAnimator.ofFloat(0,1);motion.setDuration(140);
         motion.addUpdateListener(value->{float f=(float)value.getAnimatedValue();background.setColor((int)blend.evaluate(f,from,to));title.setTextColor((int)blend.evaluate(f,titleFrom,focused?0xff121b22:WHITE));summary.setTextColor((int)blend.evaluate(f,summaryFrom,focused?0xff3e505d:MUTED));if(icon!=null)icon.setColorFilter((int)blend.evaluate(f,titleFrom,focused?0xff16232e:WHITE));if(arrow!=null)arrow.setTextColor((int)blend.evaluate(f,summaryFrom,focused?0xff253945:MUTED));});
@@ -227,7 +279,8 @@ public final class TclSettingsActivity extends Activity {
     private void system(String action){try{startActivity(new Intent(action));}catch(Exception e){toast("Этот раздел недоступен на телевизоре");}}
     private void toast(String message){Toast.makeText(this,message,Toast.LENGTH_SHORT).show();}
     @Override public void onBackPressed(){if(history.isEmpty())finish();else{page=history.pop();animatePage=true;pageDirection=-1;render();}}
-    @Override public void finish(){setResult(RESULT_OK);super.finish();overridePendingTransition(R.anim.tcl_page_enter,R.anim.tcl_page_exit);}
-    @Override protected void onResume(){super.onResume();if(firstResume){firstResume=false;return;}render();}
+    @Override public void finish(){setResult(RESULT_OK);super.finish();overridePendingTransition(PerformancePrefs.economy(this)?0:R.anim.tcl_page_enter,PerformancePrefs.economy(this)?0:R.anim.tcl_page_exit);}
+    @Override protected void onResume(){super.onResume();if(firstResume){firstResume=false;return;}render();if(page.equals("performance"))requestPerformance(false);}
+    @Override protected void onDestroy(){maintenanceGeneration++;maintenance.shutdownNow();maintenanceResults.removeCallbacksAndMessages(null);super.onDestroy();}
     @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){super.onRequestPermissionsResult(request,permissions,results);if(VisualizationAccess.result(this,request,results))render();}
 }

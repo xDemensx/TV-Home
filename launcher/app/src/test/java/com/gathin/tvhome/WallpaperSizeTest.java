@@ -8,6 +8,21 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class WallpaperSizeTest {
+    @Test public void economyFourKDecodesInto720pBudget() {
+        assertEquals(2,WallpaperSize.economySampleSize(3840,2160,1280,720));
+        assertArrayEquals(new int[]{1920,1280},WallpaperSize.fitScale(1920,1080,1280,720));
+    }
+    @Test public void economyPortraitAndPanoramaBoundBothDimensions() {
+        for(int[] shape:new int[][]{{1400,6000},{6000,1400},{3840,2160},{4032,2000},{2000,4032}}){
+            int sample=WallpaperSize.economySampleSize(shape[0],shape[1],1280,720);int width=shape[0]/sample,height=shape[1]/sample;
+            assertTrue(width<=2560&&height<=1440);
+            int[] scale=WallpaperSize.fitScale(width,height,1280,720);double ratio=scale==null?1:scale[1]/(double)scale[0];
+            assertTrue(width*ratio<=1280.01);assertTrue(height*ratio<=720.01);
+        }
+    }
+    @Test public void economyDoesNotEnlargeSmallSources() {
+        assertEquals(1,WallpaperSize.economySampleSize(640,360,1280,720));assertNull(WallpaperSize.fitScale(640,360,1280,720));
+    }
     @Test public void veryWidePictureIsRefused() {
         assertFalse(WallpaperSize.accepted(65535, 2159));
     }

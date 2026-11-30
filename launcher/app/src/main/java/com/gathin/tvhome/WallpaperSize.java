@@ -31,4 +31,19 @@ final class WallpaperSize {
         }
         return height > screenH ? new int[]{height, screenH} : null;
     }
+
+    /** Bound both dimensions before the final economy decode, including tall/panoramic sources. */
+    static int economySampleSize(int width, int height, int screenW, int screenH) {
+        int sample = 1;
+        while ((long) width > 2L * sample * screenW || (long) height > 2L * sample * screenH) sample *= 2;
+        return sample;
+    }
+
+    /** Fit inside the economy texture budget rather than retaining off-screen crop pixels. */
+    static int[] fitScale(int width, int height, int screenW, int screenH) {
+        if ((long) width * screenH >= (long) height * screenW) {
+            return width > screenW ? new int[]{width, screenW} : null;
+        }
+        return height > screenH ? new int[]{height, screenH} : null;
+    }
 }

@@ -70,17 +70,17 @@ public final class TclHomeActivity extends Activity {
         group.setClipChildren(false);group.setClipToPadding(false);
         for(int i=0;i<group.getChildCount();i++)if(group.getChildAt(i) instanceof ViewGroup)allowFocusOverflow((ViewGroup)group.getChildAt(i));
     }
-    private String homeSignature(){return prefs.getInt("dock_icon_scale",100)+"|"+IconPacks.selected(this)+"|"+prefs.getString("dock","")+"|"+prefs.getBoolean("app_dock",true)+"|"+prefs.getBoolean("utility_bar",false)+"|"+prefs.getBoolean("player",true)+"|"+prefs.getInt("wallpaper_index",0)+"|"+prefs.getString("background_mode","photo")+"|"+prefs.getInt("home_rotation",0);}
+    private String homeSignature(){return prefs.getInt("dock_icon_scale",100)+"|"+IconPacks.selected(this)+"|"+prefs.getString("dock","")+"|"+prefs.getBoolean("app_dock",true)+"|"+prefs.getBoolean("utility_bar",false)+"|"+prefs.getBoolean("player",true)+"|"+prefs.getInt("wallpaper_index",0)+"|"+prefs.getString("background_mode","photo")+"|"+prefs.getInt("home_rotation",0)+"|"+PerformancePrefs.economy(this);}
     private boolean dockHasFocus(){View v=root.findFocus();while(v!=null){if(v==dock)return true;android.view.ViewParent parent=v.getParent();v=parent instanceof View?(View)parent:null;}return false;}
     private void dockFocus(View tile,boolean focus){
-        tile.animate().cancel();tile.animate().scaleX(focus?1.08f:1).scaleY(focus?1.08f:1).translationY(focus?-dp(2):0).setDuration(160).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+        tile.animate().cancel();tile.animate().scaleX(focus?1.08f:1).scaleY(focus?1.08f:1).translationY(focus?-dp(2):0).setDuration(PerformancePrefs.economy(this)?0:160).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
         if(focus)tile.post(()->{
             if(dockFocusRing==null||!tile.hasFocus())return;
             float half=dockFocusRing.getLayoutParams().width/2f;
             float x=Math.round(dock.getLeft()+tile.getLeft()+tile.getWidth()/2f-half),y=Math.round(dock.getTop()+tile.getTop()+tile.getHeight()/2f-half-dp(2));
             if(dockFocusRing.getAlpha()<.1f){dockFocusRing.setTranslationX(x);dockFocusRing.setTranslationY(y);}
-            dockFocusRing.animate().cancel();dockFocusRing.animate().translationX(x).translationY(y).alpha(1).setDuration(180).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
-        });else tile.post(()->{if(dockFocusRing!=null&&!dockHasFocus())dockFocusRing.animate().alpha(0).setDuration(100).start();});
+            dockFocusRing.animate().cancel();dockFocusRing.animate().translationX(x).translationY(y).alpha(1).setDuration(PerformancePrefs.economy(this)?0:180).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+        });else tile.post(()->{if(dockFocusRing!=null&&!dockHasFocus())dockFocusRing.animate().alpha(0).setDuration(PerformancePrefs.economy(this)?0:100).start();});
     }
     private int dp(float n) { return Math.round(n * getResources().getDisplayMetrics().density); }
     private TextView text(String s, float size, int color) {
@@ -99,8 +99,8 @@ public final class TclHomeActivity extends Activity {
             view.setBackground(panel(hasFocus ? 0x7095a8b4 : 0x3015222c,
                 hasFocus ? 0xeeffffff : 0x35ffffff, radius));
             view.animate().scaleX(hasFocus ? 1.08f : 1f).scaleY(hasFocus ? 1.08f : 1f)
-                .setDuration(140).start();
-            view.setElevation(dp(hasFocus ? 12 : 2));
+                .setDuration(PerformancePrefs.economy(this)?0:140).start();
+            view.setElevation(PerformancePrefs.economy(this)?0:dp(hasFocus ? 12 : 2));
             Object tag = view.getTag();
             if (hasFocus && tag instanceof String) lastFocusedPackage = (String) tag;
         });
@@ -222,7 +222,7 @@ public final class TclHomeActivity extends Activity {
         view.setFocusable(true);view.setClickable(true);view.setBackground(panel(0x15ffffff,0,24));
         view.setOnFocusChangeListener((v,focus)->{
             view.setBackground(panel(focus?0x60ffffff:0x15ffffff,focus?0xffffffff:0,24));
-            view.animate().scaleX(focus?1.08f:1).scaleY(focus?1.08f:1).setDuration(140).start();
+            view.animate().scaleX(focus?1.08f:1).scaleY(focus?1.08f:1).setDuration(PerformancePrefs.economy(this)?0:140).start();
         });
         view.setOnClickListener(v->action.run());return view;
     }

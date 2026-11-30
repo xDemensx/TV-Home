@@ -16,6 +16,8 @@ import org.json.JSONObject;
 
 /** Offline, attributed app artwork. Missing logos always use the original package icon. */
 final class IconPacks {
+    static void clearMemoryCache(){CACHE.evictAll();}
+    static long cachedBytes(){return CACHE.size();}
     static final class Pack {
         final String id,name,description;
         Pack(String id,String name,String description){this.id=id;this.name=name;this.description=description;}

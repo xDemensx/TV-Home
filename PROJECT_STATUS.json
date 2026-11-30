@@ -1,60 +1,447 @@
 {
-  "version": "0.1.0-beta03",
-  "version_code": 3,
+  "version": "0.1.0-beta07",
+  "version_code": 7,
   "package": "org.tvhome.launcher",
-  "apk_bytes": 11945440,
-  "apk_sha256": "f04fd59360186d2f92c33bc8f16045c65cd352642775d804efe8f073f5445a86",
+  "apk_bytes": 11976312,
+  "apk_sha256": "796a878919d9d56ce0dc72071f229d3fd8efe1ae1147dbb2441b789c1e965d55",
   "tests": {
-    "tests": 293,
+    "tests": 306,
     "failures": 0,
     "errors": 0,
     "skipped": 0
   },
-  "build": "PASS",
   "lintRelease": {
     "Error": 0,
-    "Warning": 109,
+    "Warning": 108,
     "Information": 129
   },
-  "status": "public_open_beta",
-  "working_name": "TV Home",
-  "public_repository": "https://github.com/xDemensx/TV-Home",
-  "public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta03",
-  "release_date": "2026-11-29",
-  "publication_record": "Build metadata recorded before GitHub publication; the release URL is the publication destination. Post-upload checks are separate from this source snapshot.",
   "signer_certificate_sha256": "09b135d967dfcb508ee835be592fea003ddc32d4d9a430e0bb90a4fa2a94d343",
-  "native_target": "No beta03 native installation or integration run. Previous beta02 screensaver regression: official Android TV 14 ARM64 emulator / API 34; previous beta02 installation: Xiaomi TV Box Gen 3 (MiTV-AFMU0), Android 14.",
-  "physical_TV_install": false,
-  "physical_device_connection": false,
+  "build": "PASS",
+  "status": "publication_prepared",
+  "working_name": "TV Home",
+  "test_date": "2026-11-30",
+  "public_release_published": false,
+  "github_publication_authorized": true,
+  "latest_published_version": "0.1.0-beta03",
+  "public_repository": "https://github.com/xDemensx/TV-Home",
+  "latest_public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta03",
+  "physical_TV_install": true,
+  "agent_physical_TV_install": true,
+  "physical_device_connected_now": false,
+  "last_recorded_physical_install_version": "0.1.0-beta07",
   "release_changes": [
-    "Increase versionName to 0.1.0-beta03 and versionCode to 3 for testing the existing GitHub updater from beta02.",
-    "Application behavior and UI unchanged from beta02; the screensaver conflict fix is retained.",
-    "Package and public signing certificate unchanged; no new permissions or services."
+    "Restyle the optional preparation screen to match launcher settings: two columns, typography, glyphs, contextual help and focused rows.",
+    "Retain the selected setup action and refresh Android/media/weather status after returning from child or system screens; allow skipping all steps.",
+    "Centralize wallpaper selection under Settings → Wallpapers, with separate Home/screensaver pages and a shared Sources entry.",
+    "Move wallpaper rotation and screensaver dust controls alongside their wallpaper selection; retain existing preference keys, values, picker targets and legacy routes.",
+    "Use event-only focus motion, disabled in economy mode; do not attach the legacy per-frame font walker to the preparation screen."
   ],
+  "native_validation": {
+    "image": "Official Android TV 14 ARM64 / API 34, isolated read-only emulator",
+    "build_type": "debug APK and separate emulator-only instrumentation; release APK separately built and signature-verified",
+    "status": "PASS",
+    "physical_device_work": false,
+    "geometry": {
+      "ui720": {
+        "size": "Physical size: 1280x720",
+        "density": "Physical density: 213"
+      },
+      "ui1080": {
+        "size": "Physical size: 1280x720\nOverride size: 1920x1080",
+        "density": "Physical density: 213\nOverride density: 320",
+        "model": "sdk_google_atv64_arm64",
+        "api": "34",
+        "abi": "arm64-v8a"
+      }
+    },
+    "results": {
+      "ui720": {
+        "status": "PASS",
+        "device": "Official Android TV 14 ARM64 isolated read-only emulator",
+        "six_actions_dpad_and_visible": true,
+        "continue_and_back_skip_without_grants": true,
+        "source_summary_focus_after_return": true,
+        "normal_and_economy_setup": true,
+        "central_wallpaper_menu": true,
+        "independent_picker_targets": true,
+        "rotation_and_dust_controls_connected": true,
+        "preferences_preserved": true,
+        "legacy_home_routes": true
+      },
+      "ui1080": {
+        "status": "PASS",
+        "device": "Official Android TV 14 ARM64 isolated read-only emulator",
+        "six_actions_dpad_and_visible": true,
+        "continue_and_back_skip_without_grants": true,
+        "source_summary_focus_after_return": true,
+        "normal_and_economy_setup": true,
+        "central_wallpaper_menu": true,
+        "independent_picker_targets": true,
+        "rotation_and_dust_controls_connected": true,
+        "preferences_preserved": true,
+        "legacy_home_routes": true
+      }
+    },
+    "setup_contextual_help_bounds_all_six_actions": true,
+    "setup_equalizer_help_visually_complete_720_and_1080": true,
+    "temporary_qa_cleanup": {
+      "fixture_uninstalled": true,
+      "emulator_kill_acknowledged": true,
+      "adb5039_killed": true,
+      "no_listeners_5039_5554_5555": true
+    }
+  },
   "upgrade_validation": {
     "version_code_increased": true,
+    "canonical_version_name_increased": true,
     "signature_v2_verified": true,
-    "signer_matches_beta02": true,
-    "package_and_version_verified": true,
-    "beta02_to_beta03_on_physical_TV": "Pending owner test through Settings → Check for updates. Do not install through ADB.",
-    "automatic_install": false
+    "signer_matches_beta06": true,
+    "physical_install_for_beta07": true,
+    "in_app_update_cycle_for_beta07_tested": false,
+    "last_recorded_physical_install_version": "0.1.0-beta07",
+    "beta06_to_beta07_ADB_replace_verified": true,
+    "preferences_and_wallpaper_files_survived_upgrade_and_cold_start": true
   },
-  "previous_beta_validation": [
-    {
-      "version": "0.1.0-beta02",
-      "details": "https://github.com/xDemensx/TV-Home/blob/v0.1.0-beta02/PROJECT_STATUS.json",
-      "scope": "Full short-timeout Dream regression on official emulator; authorized Xiaomi in-place installation with version, digest and HOME checks. Not repeated for beta03."
+  "previous_local_trial": {
+    "version": "0.1.0-beta06",
+    "version_code": 6,
+    "apk_bytes": 11975300,
+    "apk_sha256": "db01e35a9d72bee570e724691ce4e0ca7e83ed1ba558209fa85d74f42845c0bf",
+    "tests": {
+      "tests": 306,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
     },
-    {
-      "version": "0.1.0-beta01",
-      "details": "https://github.com/xDemensx/TV-Home/blob/v0.1.0-beta01/PROJECT_STATUS.json",
-      "scope": "Xiaomi media/settings/weather/wallpapers and real FFT; emulator independent media/VPN fixtures, optional permissions, slow network and deferred commands. Those broad checks were not all repeated for beta02."
-    }
-  ],
+    "lintRelease": {
+      "Error": 0,
+      "Warning": 109,
+      "Information": 129
+    },
+    "status": "local_physical_device_tested",
+    "physical_device_validation": {
+      "device": "Xiaomi TV Box Gen 3 (MiTV-AFMU0)",
+      "android": "14",
+      "from_version": "0.1.0-beta05",
+      "version": "0.1.0-beta06",
+      "version_code": 6,
+      "installed_with_replace_and_data_retention": true,
+      "apk_sha256_verified": "db01e35a9d72bee570e724691ce4e0ca7e83ed1ba558209fa85d74f42845c0bf",
+      "home_unchanged": true,
+      "actual_home_component": "org.tvhome.launcher/com.gathin.tvhome.TclHomeActivity",
+      "old_launcher_retained": true
+    },
+    "release_changes": [
+      "Separate normal and economy decoded-wallpaper cache entries, even when both viewports are 1280x720.",
+      "Invalidate the cache generation so a decode started before a clear cannot repopulate the cleared cache.",
+      "Bind the saved Home frame to the original wallpaper source, profile and both viewport dimensions; selecting a different remote image at the same index no longer resumes an unrelated rotated frame.",
+      "Reserve the four performance-statistic rows during the first asynchronous snapshot, preserving the focused action when data arrives.",
+      "Retain beta05 performance menu and beta04 dust transition, original wallpaper/source/font/city/dock/media settings and the public signing chain."
+    ],
+    "native_validation": {
+      "device": "Xiaomi TV Box Gen 3 (MiTV-AFMU0), Android 14; signed production beta05 and beta06",
+      "device_phases": {
+        "beta05_cycle": {
+          "phase": "test",
+          "version": "0.1.0-beta05",
+          "wallpaper_file_count": 2,
+          "entry_preserved": true,
+          "normal_preserved": true,
+          "economy_on_preserved": true,
+          "cache_clear_preserved": true,
+          "rendered_wallpapers_survived_cleanup": true,
+          "economy_off_preserved": true,
+          "status": "PASS",
+          "economy_home_width": 1280,
+          "economy_home_height": 720,
+          "economy_saver_width": 1280,
+          "economy_saver_height": 720,
+          "original_economy_restored": true,
+          "baseline_retained_on_device": true
+        },
+        "upgrade_cold": {
+          "phase": "verify_cold",
+          "version": "0.1.0-beta06",
+          "wallpaper_file_count": 2,
+          "entry_preserved": true,
+          "original_economy_survived_restart": true,
+          "cold_restart_preserved": true,
+          "status": "PASS",
+          "original_economy_restored": true,
+          "private_memento_removed": true
+        },
+        "beta06_cycle": {
+          "phase": "test",
+          "version": "0.1.0-beta06",
+          "wallpaper_file_count": 2,
+          "entry_preserved": true,
+          "normal_preserved": true,
+          "economy_on_preserved": true,
+          "cache_clear_preserved": true,
+          "rendered_wallpapers_survived_cleanup": true,
+          "economy_off_preserved": true,
+          "status": "PASS",
+          "economy_home_width": 1280,
+          "economy_home_height": 720,
+          "economy_saver_width": 1280,
+          "economy_saver_height": 720,
+          "original_economy_restored": true,
+          "baseline_retained_on_device": true
+        },
+        "beta06_cold": {
+          "phase": "verify_cold",
+          "version": "0.1.0-beta06",
+          "wallpaper_file_count": 2,
+          "entry_preserved": true,
+          "original_economy_survived_restart": true,
+          "cold_restart_preserved": true,
+          "status": "PASS",
+          "original_economy_restored": true,
+          "private_memento_removed": true
+        },
+        "qa_cleanup": {
+          "phase": "cleanup",
+          "version": "0.1.0-beta06",
+          "wallpaper_file_count": 2,
+          "entry_preserved": true,
+          "status": "PASS",
+          "qa_artifacts_removed": true
+        }
+      },
+      "device_summary": {
+        "beta05_normal_cycle_pass": true,
+        "beta05_to_beta06_cold_preservation_pass": true,
+        "beta06_normal_cycle_pass": true,
+        "beta06_cold_restart_preservation_pass": true,
+        "original_economy_restored": true,
+        "temporary_QA_package_removed": true,
+        "private_QA_memento_removed": true,
+        "system_settings_changed_keys": [],
+        "system_settings_unchanged": true,
+        "home_unchanged": true,
+        "old_launcher_retained": true,
+        "no_root_or_run_as_used": true,
+        "github_published": false
+      },
+      "scope": "Compared typed values in tcl_home, wallpaper_sources and launcher_settings (excluding only the intentionally toggled economy flag until restoration), full SHA256 of the two completed wallpaper-cache files and stable Bitmap color samples. Confirmed eco Home/saver 1280x720, cleanup of a temporary canary, restoration of original economy presence/value, cold restart and beta05-to-beta06 upgrade preservation. No private values or image samples were exported.",
+      "system_settings": "Fingerprints of saver/sleep timeouts, enabled media-listener access, animation scales, plugged-in wake mode and existing audio permission unchanged. HOME and old launcher retained.",
+      "cleanup": "Temporary signed instrumentation APK and target-private QA backup/memento removed; original economy restored. No root/run-as, app-data reset or global settings changes used.",
+      "long_slideshow_and_load_benchmark": false
+    },
+    "isolated_regression": {
+      "image": "Official Android TV 14 ARM64 / API 34, read-only emulator, 1280x720",
+      "physical_device_work": false,
+      "baseline_apk": {
+        "version_name": "0.1.0-beta05",
+        "version_code": 5
+      },
+      "fixed_apk": {
+        "version_name": "0.1.0-beta06",
+        "version_code": 6
+      },
+      "baseline_cache": {
+        "status": "REPRODUCED",
+        "image": "Official Android TV 14 ARM64, isolated read-only AVD, 1280x720",
+        "invalidated_cache_repopulated_bytes": 8294400,
+        "economy_frame_width": 1920,
+        "economy_frame_height": 1080,
+        "stale_normal_frame_reused": true,
+        "new_remote_expected_index": 9,
+        "new_remote_actual_index": 0
+      },
+      "fixed_cache": {
+        "status": "PASS",
+        "image": "Official Android TV 14 ARM64, isolated read-only AVD, 1280x720",
+        "invalidated_cache_repopulated_bytes": 0,
+        "economy_frame_width": 1280,
+        "economy_frame_height": 720,
+        "stale_normal_frame_reused": false,
+        "new_remote_expected_index": 9,
+        "new_remote_actual_index": 9
+      },
+      "baseline_focus": {
+        "status": "REPRODUCED",
+        "focus_before_snapshot": "Очистить кэш TV Home",
+        "focus_after_snapshot": ""
+      },
+      "fixed_focus": {
+        "status": "PASS",
+        "focus_before_snapshot": "Очистить кэш TV Home",
+        "focus_after_snapshot": "Очистить кэш TV Home"
+      },
+      "separate_key_unit_tests": {
+        "tests": 2,
+        "failures": 0,
+        "build_method": "Direct javac/JUnit, no shared Gradle build"
+      }
+    },
+    "upgrade_validation": {
+      "version_code_increased": true,
+      "signature_v2_verified": true,
+      "signer_matches_beta05": true,
+      "beta05_to_beta06_ADB_replace_verified": true,
+      "preferences_wallpapers_and_original_economy_survived_upgrade_cold_start": true,
+      "in_app_update_cycle_for_beta06_tested": false,
+      "previous_owner_confirmed_beta02_to_beta03_settings_update": {
+        "date": "2026-11-29",
+        "device": "Xiaomi TV Box Gen 3 (MiTV-AFMU0), Android 14",
+        "from_version": "0.1.0-beta02",
+        "to_version": "0.1.0-beta03",
+        "method": "Launcher Settings → Check for updates",
+        "result": "Owner reported success. No independent post-update device inspection or additional claims about settings/HOME retention."
+      }
+    },
+    "previous_local_trial": {
+      "version": "0.1.0-beta05",
+      "native_validation": {
+        "build_type": "debug APK with a separate emulator-only instrumentation fixture; signed release APK separately assembled and verified",
+        "results": {
+          "status": "PASS",
+          "image": "Official Android TV 14 ARM64 / API 34, read-only emulator, UI overridden to 1920x1080",
+          "normal_background_width": 1920,
+          "normal_background_height": 1080,
+          "normal_background_bytes": 8294400,
+          "economy_background_width": 1280,
+          "economy_background_height": 720,
+          "economy_background_bytes": 3686400,
+          "economy_no_rotation_or_dust": true,
+          "economy_no_fft_lease_or_wave_frames": true,
+          "home_saver_selections_preserved": true,
+          "profile_off_restores_settings": true,
+          "memory_and_storage_snapshot_valid": true,
+          "no_periodic_monitor": true,
+          "automatic_trim_releases_image_caches": true,
+          "own_cache_cleared_without_following_link": true,
+          "downloaded_wallpaper_and_preferences_preserved": true
+        },
+        "dpad_focus_verified": true,
+        "ui_review": "Performance heading fits one line; controls, snapshot result and D-pad focus inspected in the final screenshot.",
+        "measurement_scope": "The byte reduction describes a single decoded landscape wallpaper at a 1080p emulator UI. It is not a measurement of total TV RAM or an overall device speedup.",
+        "new_full_media_weather_regression": false
+      },
+      "physical_install": {
+        "date": "2026-11-30",
+        "device": "Xiaomi TV Box Gen 3 (MiTV-AFMU0)",
+        "android": "14",
+        "from_version": "0.1.0-beta04",
+        "version": "0.1.0-beta05",
+        "version_code": 5,
+        "installed_now": true,
+        "installed_with_replace_and_data_retention": true,
+        "apk_sha256_verified": "edb051ac5ccd989316412c3a5d5f25b8c41cb6f985b83002a4599dfb6f373494",
+        "home_unchanged": true,
+        "actual_home_component": "org.tvhome.launcher/com.gathin.tvhome.TclHomeActivity",
+        "old_launcher_retained": true,
+        "system_settings_changed": false,
+        "economy_profile_changed_by_agent": false,
+        "scope": "User-requested in-place beta05 installation, package version, APK digest, retained old launcher and unchanged HOME verified. Performance settings were not changed; physical feature/performance trial remains with the owner."
+      },
+      "new_beta05_device_preservation_test": {
+        "phase": "test",
+        "version": "0.1.0-beta05",
+        "wallpaper_file_count": 2,
+        "entry_preserved": true,
+        "normal_preserved": true,
+        "economy_on_preserved": true,
+        "cache_clear_preserved": true,
+        "rendered_wallpapers_survived_cleanup": true,
+        "economy_off_preserved": true,
+        "status": "PASS",
+        "economy_home_width": 1280,
+        "economy_home_height": 720,
+        "economy_saver_width": 1280,
+        "economy_saver_height": 720,
+        "original_economy_restored": true,
+        "baseline_retained_on_device": true
+      }
+    },
+    "known_limitations": [
+      "Beta06 is local only; do not publish/push to GitHub without an explicit owner request.",
+      "Device preservation checks cover this Xiaomi and its current two completed wallpaper cache files/settings. They do not certify all firmware or all media providers.",
+      "The cache races and source-change/focus failures were reproduced on the official Android TV 14 ARM64 emulator at 1280x720 and verified fixed in beta06. The Xiaomi uses a 1920x1080 UI override.",
+      "Long-running slideshow/resource benchmarking and the full previous media/weather integration suite were not repeated.",
+      "Memory snapshots are approximate; no whole-TV speedup or physical freed-RAM claim is made."
+    ]
+  },
   "known_limitations": [
-    "Native beta03 integration and the beta02 to beta03 update via the TV settings have not yet been exercised; the owner will test the latter.",
-    "HOME selection depends on firmware; the app does not disable other launchers or change HOME priority.",
-    "Interface mainly Russian; media support depends on provider Android sessions; all devices and media apps are not certified.",
-    "Full offline network and physical audio output quality were not separately measured."
-  ]
+    "The owner authorized the combined beta07 public release; publication is being prepared. Beta04–beta06 remain historical local stages.",
+    "Physical checks cover this Xiaomi, its current two completed wallpaper-cache files and setup/wallpaper UI. They do not certify all firmware.",
+    "The full previous music, weather, network and resource benchmark suite was not repeated for beta07; the economy-mode/cache stress checks remain recorded under beta06."
+  ],
+  "physical_device_validation": {
+    "status": "PASS",
+    "device": "Xiaomi TV Box Gen 3 (MiTV-AFMU0)",
+    "android": "14",
+    "version": "0.1.0-beta07",
+    "version_code": 7,
+    "ui_size": "1920x1080",
+    "density": 320,
+    "actual_home_component": "org.tvhome.launcher/com.gathin.tvhome.TclHomeActivity",
+    "home_unchanged": true,
+    "old_launcher_retained": true,
+    "sleep_screensaver_and_animation_settings_unchanged": true,
+    "media_and_audio_grants_unchanged": true,
+    "qa_fixture_removed": true,
+    "private_device_qa_files_removed": true,
+    "native_results": {
+      "baseline": {
+        "phase": "baseline",
+        "version": "0.1.0-beta06",
+        "status": "PASS",
+        "wallpaper_file_count": 2,
+        "baseline_retained_on_device": true
+      },
+      "test": {
+        "phase": "test",
+        "version": "0.1.0-beta07",
+        "entry_preferences_preserved": true,
+        "entry_wallpaper_files_preserved": true,
+        "setup_six_actions_dpad_and_bounds": true,
+        "setup_continue_back_without_grants": true,
+        "source_picker_return_focus_and_status": true,
+        "central_wallpaper_menu": true,
+        "independent_picker_targets": true,
+        "legacy_home_routes": true,
+        "rotation_dust_controls_present_without_changes": true,
+        "ui_test_preferences_preserved": true,
+        "ui_test_wallpaper_files_preserved": true,
+        "audio_grant_unchanged": true,
+        "owner_preferences_never_written": true,
+        "baseline_retained_on_device": true,
+        "status": "PASS"
+      },
+      "verify_cold": {
+        "phase": "verify_cold",
+        "version": "0.1.0-beta07",
+        "entry_preferences_preserved": true,
+        "entry_wallpaper_files_preserved": true,
+        "cold_restart_preferences_preserved": true,
+        "cold_restart_wallpaper_files_preserved": true,
+        "baseline_retained_on_device": true,
+        "status": "PASS"
+      },
+      "cleanup": {
+        "phase": "cleanup",
+        "version": "0.1.0-beta07",
+        "entry_preferences_preserved": true,
+        "entry_wallpaper_files_preserved": true,
+        "private_qa_artifacts_removed": true,
+        "status": "PASS"
+      }
+    },
+    "adb_disconnected_and_private_server_stopped": true,
+    "apk_sha256": "796a878919d9d56ce0dc72071f229d3fd8efe1ae1147dbb2441b789c1e965d55",
+    "installed_with_replace_and_data_retention": true,
+    "from_version": "0.1.0-beta06"
+  },
+  "publication_target_version": "0.1.0-beta07",
+  "public_screenshots": {
+    "version": "0.1.0-beta07",
+    "new_count": 9,
+    "gallery_count": 15,
+    "image": "Official Android TV 14 ARM64 / API34 emulator",
+    "size": "1920x1080",
+    "density": 320,
+    "personal_device_data_used": false
+  }
 }

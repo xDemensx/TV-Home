@@ -59,7 +59,7 @@ final class WavyTrackProgress extends View {
     private void updateMotion() {
         // Visibility overrides can be invoked by View's constructor, before fields are initialized.
         if (frame == null) return;
-        if (!visible() || !ValueAnimator.areAnimatorsEnabled()) {
+        if (!visible() || PerformancePrefs.economy(getContext()) || !ValueAnimator.areAnimatorsEnabled()) {
             removeCallbacks(frame);
             framePending = false;
             lastFrame = 0;
@@ -79,7 +79,7 @@ final class WavyTrackProgress extends View {
     private final Runnable frame = new Runnable() {
         @Override public void run() {
             framePending = false;
-            if (!visible() || !ValueAnimator.areAnimatorsEnabled()) { updateMotion(); return; }
+            if (!visible() || PerformancePrefs.economy(getContext()) || !ValueAnimator.areAnimatorsEnabled()) { updateMotion(); return; }
             long now = SystemClock.uptimeMillis();
             float seconds = lastFrame == 0 ? 1f / 30 : Math.min(80, now - lastFrame) / 1000f;
             lastFrame = now;
@@ -119,7 +119,8 @@ final class WavyTrackProgress extends View {
         if (remaining < right) canvas.drawLine(remaining, cy, right, cy, paint);
 
         paint.setColor(0xff53d99a);
-        if (end > left) {
+        if (end > left && amplitude < .01f) canvas.drawLine(left, cy, end, cy, paint);
+        else if (end > left) {
             wave.rewind();
             wave.moveTo(left, cy);
             // A small path at 30fps: reuse all graphics objects and bound samples by the view width.

@@ -21,6 +21,8 @@ import java.util.concurrent.Future;
 
 /** Main-thread artwork state, bounded shared memory cache and recoverable background loading. */
 final class MediaArtworkLoader {
+    static void clearMemoryCache() { CACHE.evictAll(); }
+    static long cachedBytes() { return CACHE.size(); }
     private static final LruCache<String, Bitmap> CACHE = new LruCache<String, Bitmap>(4 * 1024 * 1024) {
         @Override protected int sizeOf(String key, Bitmap value) { return value.getAllocationByteCount(); }
     };

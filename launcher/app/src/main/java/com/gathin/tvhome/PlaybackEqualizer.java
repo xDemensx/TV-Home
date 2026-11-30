@@ -31,7 +31,7 @@ final class PlaybackEqualizer extends View {
         // View's constructor can dispatch visibility callbacks before field initialization.
         if(handler==null||analyzer==null)return;
         handler.removeCallbacks(tick);
-        boolean motion=visible()&&ValueAnimator.areAnimatorsEnabled(),wanted=motion&&playing;
+        boolean motion=visible()&&!PerformancePrefs.economy(getContext())&&ValueAnimator.areAnimatorsEnabled(),wanted=motion&&playing;
         if(leased!=wanted){leased=wanted;analyzer.setConsumerVisible(lease,wanted);}
         if(!motion){live=false;Arrays.fill(levels,0);invalidate();return;}
         handler.post(tick);
@@ -39,7 +39,7 @@ final class PlaybackEqualizer extends View {
     private final Runnable tick=new Runnable(){
         @Override public void run(){
             if(!visible())return;
-            if(!ValueAnimator.areAnimatorsEnabled()){updateMotion();return;}
+            if(PerformancePrefs.economy(getContext())||!ValueAnimator.areAnimatorsEnabled()){updateMotion();return;}
             PlaybackAnalyzer.Snapshot frame=analyzer.snapshot();
             boolean wasLive=live;
             live=leased&&frame.enabled&&frame.fresh(SystemClock.elapsedRealtime());

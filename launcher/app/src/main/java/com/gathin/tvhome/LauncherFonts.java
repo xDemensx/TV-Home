@@ -33,6 +33,12 @@ public final class LauncherFonts extends Application implements Application.Acti
         registerActivityLifecycleCallbacks(this);
     }
 
+    @Override public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        // Release only our unused decoded images when Android requests memory or the UI is hidden.
+        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) PerformancePrefs.clearImageCaches();
+    }
+
     void select(String name) { selected = name; }
 
     private void apply(View view) {
@@ -87,7 +93,7 @@ public final class LauncherFonts extends Application implements Application.Acti
             if(title!=null && title.getParent() instanceof ViewGroup && ((ViewGroup)title.getParent()).getChildCount()==1)((View)title.getParent()).setVisibility(View.GONE);
         }
 
-        if(activity instanceof TclHomeActivity || activity instanceof TclSettingsActivity || activity instanceof AmbientActivity || "android.service.dreams.DreamActivity".equals(activity.getClass().getName()))return;
+        if(activity instanceof TclHomeActivity || activity instanceof TclSettingsActivity || activity instanceof PublicSetupActivity || activity instanceof AmbientActivity || "android.service.dreams.DreamActivity".equals(activity.getClass().getName()))return;
         // Also catches recycled grid labels and TextClock updates without changing their text/spans.
         View decor = activity.getWindow().getDecorView();
         decor.getViewTreeObserver().addOnPreDrawListener(() -> {
