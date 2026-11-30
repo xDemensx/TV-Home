@@ -1,0 +1,28 @@
+DM Launcher branding
+
+Selected by the project owner: concept 1, rounded TV screen with DM.
+Palette: graphite #101419 and pale blue #DCE8EE. Static artwork only.
+
+The editable SVG masters and Android vector paths are built from explicit
+geometric D/M shapes. The banner title uses outlines from the bundled Outfit
+font, licensed under the SIL Open Font License; its existing attribution and
+license remain in THIRD-PARTY-NOTICES.txt and launcher/FONT-LICENSE-OFL.txt.
+The initial concept exploration used imagegen; the shipped artwork is a
+reproducible native vector implementation of the selected direction.
+
+Regenerate from the repository root using JDK 17:
+  java -Djava.awt.headless=true tools/GenerateBranding.java
+
+Masters/previews:
+  dm-launcher-icon.svg / .png: 1024 x 1024
+  dm-launcher-banner.svg / .png: 1280 x 720
+
+App resources:
+  Static adaptive icon: graphite background and a vector foreground with
+  additional safe-area padding for device masks.
+  Legacy PNG icons: 48, 72, 96, 144 and 192 pixels.
+  Android TV banner: 320 x 180 pixels, containing the full app name.
+
+Application ID, signing identity and preference/component identifiers stay
+compatible with the earlier TV Home releases. The repository address stays
+xDemensx/TV-Home to preserve the older update clients.

@@ -85,7 +85,7 @@ public final class UpdatesActivity extends Activity {
             row(list,"check","Проверить обновления","GitHub Releases · включая бета-выпуски",SettingsGlyph.SETTINGS,updates::check);
         }
         row(list,"back","Назад","Вернуться к предыдущему экрану",SettingsGlyph.PANEL,this::finish);
-        TextView hint=text("Проверка и скачивание запускаются здесь. Установку подтверждает Android; может понадобиться разрешение «Установка неизвестных приложений» для TV Home.",14,MUTED,400);
+        TextView hint=text("Проверка и скачивание запускаются здесь. Установку подтверждает Android; может понадобиться разрешение «Установка неизвестных приложений» для DM Launcher.",14,MUTED,400);
         hint.setLineSpacing(dp(4),1);hint.setPadding(dp(18),dp(18),dp(18),0);list.addView(hint,new LinearLayout.LayoutParams(-1,-2));
         View selected=actionViews.get(wanted);if(selected==null)selected=actionViews.values().iterator().next();
         // Capture before setContentView: its initial focus can briefly select the first row.
@@ -129,7 +129,7 @@ public final class UpdatesActivity extends Activity {
             if(!visible||isFinishing())return;
             String name=file.getName();Uri uri=new Uri.Builder().scheme("content").authority(getPackageName()+".updates").appendPath("apk").appendPath(name.substring(0,64)).build();
             Intent install=new Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            install.setClipData(ClipData.newRawUri("TV Home update",uri));
+            install.setClipData(ClipData.newRawUri("DM Launcher update",uri));
             try{startActivity(install);}catch(RuntimeException unavailable){updates.installError();}
         });
     }

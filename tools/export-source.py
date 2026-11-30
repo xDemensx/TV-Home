@@ -10,7 +10,7 @@ build = (root / "launcher/app/build.gradle").read_text()
 match = re.search(r"versionName\s+['\"]([0-9A-Za-z][0-9A-Za-z._-]*)['\"]", build)
 if not match:
     raise SystemExit("Cannot determine a safe versionName from launcher/app/build.gradle")
-output = root / "dist" / ("TVHome-" + match.group(1) + "-source.zip")
+output = root / "dist" / ("DM-Launcher-" + match.group(1) + "-source.zip")
 excluded_dirs = {".git", ".gradle", "build", "dist", "__pycache__",
                  ".idea", ".vscode", ".agents", ".codex", ".aws", ".ssh",
                  ".android", "captures", "backups", "signing", "secrets", "credentials"}

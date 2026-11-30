@@ -1,4 +1,4 @@
-TVHome public beta — third-party notices
+DM Launcher public beta — third-party notices
 
 APPLICATION CODE
 Based on CleanYourTV by Gathin, copyright2026, MIT License.

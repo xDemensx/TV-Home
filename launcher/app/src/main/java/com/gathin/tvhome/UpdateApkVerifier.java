@@ -16,11 +16,11 @@ final class UpdateApkVerifier {
         if(!UpdateHttp.hex(digest.digest()).equals(asset.sha256))throw new IOException("Контрольная сумма APK не совпала");
         PackageManager pm=context.getPackageManager();int flags=Build.VERSION.SDK_INT>=28?PackageManager.GET_SIGNING_CERTIFICATES:PackageManager.GET_SIGNATURES;
         PackageInfo current=pm.getPackageInfo(context.getPackageName(),flags),next=pm.getPackageArchiveInfo(file.getAbsolutePath(),flags);
-        if(next==null||!context.getPackageName().equals(next.packageName))throw new IOException("APK не является обновлением TV Home");
+        if(next==null||!context.getPackageName().equals(next.packageName))throw new IOException("APK не является обновлением DM Launcher");
         long currentCode=code(current),nextCode=code(next);
         if(nextCode<=currentCode||!UpdatePolicy.sameVersion(next.versionName,release.tag)||!UpdatePolicy.newer(next.versionName,current.versionName))throw new IOException("Версия внутри APK не соответствует новому выпуску");
         if(next.applicationInfo==null||next.applicationInfo.minSdkVersion>Build.VERSION.SDK_INT)throw new IOException("Обновление требует более новой версии Android");
-        if(!UpdatePolicy.sameSigners(signers(current),signers(next)))throw new IOException("Подпись APK отличается от установленного TV Home");
+        if(!UpdatePolicy.sameSigners(signers(current),signers(next)))throw new IOException("Подпись APK отличается от установленного DM Launcher");
     }
     private static long code(PackageInfo info){return Build.VERSION.SDK_INT>=28?info.getLongVersionCode():info.versionCode;}
     private static List<String> signers(PackageInfo info) throws Exception {

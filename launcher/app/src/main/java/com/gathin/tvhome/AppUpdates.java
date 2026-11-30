@@ -49,7 +49,7 @@ final class AppUpdates {
                     releases.add(new UpdatePolicy.Release(tag,value.optBoolean("draft"),value.optBoolean("prerelease"),assets));
                 }
                 UpdatePolicy.Release found=UpdatePolicy.newest(releases,BuildConfig.VERSION_NAME);
-                String result=found==null?(releases.isEmpty()?(values.length()==0?"В репозитории пока нет опубликованных выпусков TV Home.":"Не удалось определить версию выпуска. Проверьте страницу проекта."):"Установлена актуальная версия. Новых обновлений нет.")
+                String result=found==null?(releases.isEmpty()?(values.length()==0?"В репозитории пока нет опубликованных выпусков DM Launcher.":"Не удалось определить версию выпуска. Проверьте страницу проекта."):"Установлена актуальная версия. Новых обновлений нет.")
                     :found.apk()==null?"Найден выпуск "+found.tag+", но проверяемый APK ещё не прикреплён.":"Доступна новая версия "+found.tag+(found.prerelease?" · бета-выпуск":"")+".";
                 post(ticket,()->{release=found;busy=false;status=result;changed();});
             }catch(Exception failure){failed(ticket,failure);}

@@ -32,12 +32,21 @@ final class UpdatePolicy {
     static final class Asset {
         final String name,url,sha256;final long size;
         Asset(String name,String url,String digest,long size){this.name=name;this.url=url;this.sha256=UpdatePolicy.digest(digest);this.size=size;}
-        boolean usable(String tag){String value=tag.startsWith("v")?tag.substring(1):tag;return name.equals("TVHome-"+value+".apk")&&size>0&&size<=MAX_APK&&!sha256.isEmpty()&&downloadUrl(url,false);}
+        boolean usable(String tag){
+            String value=tag.startsWith("v")?tag.substring(1):tag;
+            boolean projectName=name.equals("DM-Launcher-"+value+".apk")||name.equals("TVHome-"+value+".apk");
+            return projectName&&size>0&&size<=MAX_APK&&!sha256.isEmpty()&&downloadUrl(url,false);
+        }
     }
     static final class Release {
         final String tag;final boolean draft,prerelease;final List<Asset> assets;
         Release(String tag,boolean draft,boolean prerelease,List<Asset> assets){this.tag=tag;this.draft=draft;this.prerelease=prerelease;this.assets=assets;}
-        Asset apk(){for(Asset a:assets)if(a.usable(tag))return a;return null;}
+        Asset apk(){
+            // Prefer the current brand; the identical TVHome alias serves older installed clients.
+            for(Asset a:assets)if(a.name.startsWith("DM-Launcher-")&&a.usable(tag))return a;
+            for(Asset a:assets)if(a.usable(tag))return a;
+            return null;
+        }
     }
     static Release newest(List<Release> releases,String installed) {
         Release best=null;

@@ -58,7 +58,7 @@ public final class PublicSetupActivity extends Activity {
         LinearLayout heading = new LinearLayout(this); heading.setOrientation(LinearLayout.VERTICAL);
         heading.setPadding(dp(8), dp(38), dp(36), 0);
         root.addView(heading, new LinearLayout.LayoutParams(dp(300), -1));
-        TextView brand = text("TV Home", 13, MUTED, 400);
+        TextView brand = text("DM Launcher", 13, MUTED, 400);
         brand.setPadding(0, 0, 0, dp(22)); heading.addView(brand);
         heading.addView(text("Подготовка", 32, WHITE, 500));
         TextView intro = text("Все шаги необязательны. Можно продолжить сразу и вернуться к настройкам позже.", 14, MUTED, 400);
@@ -76,13 +76,13 @@ public final class PublicSetupActivity extends Activity {
         column.setPadding(dp(6), dp(6), dp(6), dp(6)); column.setClipChildren(false); scroll.addView(column);
         String limitation = PublicHomeDefaults.limitation(this);
         add(column, "Домашнее приложение", PublicHomeDefaults.summary(this), SettingsGlyph.HOME, help,
-            limitation.isEmpty() ? "Выберите TV Home в системных настройках Android. Здесь показан экран, который сейчас открывает кнопка «Домой»." : limitation, this::homeSettings);
+            limitation.isEmpty() ? "Выберите DM Launcher в системных настройках Android. Здесь показан экран, который сейчас открывает кнопка «Домой»." : limitation, this::homeSettings);
         add(column, "Источник мини-плеера", MediaSourcePrefs.summary(this), SettingsGlyph.MUSIC, help,
             "Можно выбрать музыкальное приложение или автоматический источник. Возврат домой не запускает воспроизведение.",
             () -> startActivity(new Intent(this, MediaSourcePickerActivity.class)));
         add(column, "Доступ к управлению музыкой",
             MediaPlaybackRepository.get(this).hasSessionAccess() ? "Включён" : "Разрешить в настройках Android", SettingsGlyph.LOCK, help,
-            "Если Android блокирует доступ после установки APK, откройте сведения о TV Home и разрешите ограниченные настройки.", () -> mediaAccess(this));
+            "Если Android блокирует доступ после установки APK, откройте сведения о DM Launcher и разрешите ограниченные настройки.", () -> mediaAccess(this));
         add(column, "Эквалайзер", VisualizationAccess.summary(this), SettingsGlyph.MUSIC, help,
             "Android называет это разрешение «Микрофон». Оно нужно для визуализации звука, без записи аудиофайлов. В экономном режиме анимация выключена.",
             () -> VisualizationAccess.request(this));

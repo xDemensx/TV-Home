@@ -75,8 +75,8 @@ public final class TclSettingsActivity extends Activity {
             category("Мини-плеер",MediaSourcePrefs.summary(this),SettingsGlyph.MUSIC,"media");
             category("Производительность",PerformancePrefs.economy(this)?"Экономный режим включён":"Режим, память и собственный кэш",SettingsGlyph.SETTINGS,"performance");
             row("Город погоды",WeatherLocation.summary(this),10,()->startActivity(new Intent(this,WeatherCityPickerActivity.class)));
-            row("Проверка обновлений","GitHub · TV Home",SettingsGlyph.SETTINGS,()->startActivity(new Intent(this,UpdatesActivity.class)));
-            category("О приложении","TV Home · "+BuildConfig.VERSION_NAME,SettingsGlyph.SETTINGS,"about");
+            row("Проверка обновлений","GitHub · DM Launcher",SettingsGlyph.SETTINGS,()->startActivity(new Intent(this,UpdatesActivity.class)));
+            category("О приложении","DM Launcher · "+BuildConfig.VERSION_NAME,SettingsGlyph.SETTINGS,"about");
             row("VPN",VpnStatus.connected(this)?"Подключён · любой VPN-провайдер":"Нет VPN-подключения",SettingsGlyph.LOCK,null);
             row("Системные настройки","Настройки телевизора",SettingsGlyph.SETTINGS,()->system(Settings.ACTION_SETTINGS));
             row("Домашнее приложение",PublicHomeDefaults.summary(this),SettingsGlyph.HOME,()->startActivity(new Intent(this,PublicSetupActivity.class)));break;
@@ -124,7 +124,7 @@ public final class TclSettingsActivity extends Activity {
             row("Источник музыки",MediaSourcePrefs.summary(this),SettingsGlyph.MUSIC,()->startActivity(new Intent(this,MediaSourcePickerActivity.class)));
             row("Доступ к музыке","Разрешить управление выбранным медиаплеером",SettingsGlyph.LOCK,()->PublicSetupActivity.mediaAccess(this));
             row("Эквалайзер",VisualizationAccess.summary(this),SettingsGlyph.MUSIC,()->VisualizationAccess.request(this));break;
-        case "about":title="TV Home";description="Предварительная версия "+BuildConfig.VERSION_NAME+" для Android TV / Google TV";
+        case "about":title="DM Launcher";description="Предварительная версия "+BuildConfig.VERSION_NAME+" для Android TV / Google TV";
             row("Подготовка приложения","Домашний экран, музыка и погода",SettingsGlyph.SETTINGS,()->startActivity(new Intent(this,PublicSetupActivity.class)));
             row("Лицензии и авторы","Код, шрифты, значки и фотографии",SettingsGlyph.LOCK,()->startActivity(new Intent(this,PublicNoticesActivity.class)));
             row("Конфиденциальность","Что хранится на телевизоре и какие запросы отправляются",SettingsGlyph.LOCK,()->startActivity(new Intent(this,PublicNoticesActivity.class).putExtra("document","privacy")));break;
@@ -196,7 +196,7 @@ public final class TclSettingsActivity extends Activity {
         });mode.toggle=PerformancePrefs.economy(this);
         if(performance!=null){
             row("ОЗУ устройства","Доступно "+measured(performance.availableRam)+" из "+measured(performance.totalRam)+(performance.lowMemory?" · Android сообщает о нехватке":""),SettingsGlyph.SETTINGS,null);
-            row("Память TV Home","Примерно "+measured(performance.appPss),SettingsGlyph.HOME,null);
+            row("Память DM Launcher","Примерно "+measured(performance.appPss),SettingsGlyph.HOME,null);
             row("Свободное место",measured(performance.availableStorage)+" из "+measured(performance.totalStorage),SettingsGlyph.SETTINGS,null);
             row("Собственный кэш","Изображения в памяти: "+measured(performance.imageCacheBytes)+" · временные файлы: "+(performance.cacheIncomplete?"не менее ":"")+measured(performance.cacheBytes),SettingsGlyph.PICTURE,null);
         }else{
@@ -204,12 +204,12 @@ public final class TclSettingsActivity extends Activity {
             // Otherwise a focused cache button can become a non-focusable statistic row.
             String waiting=maintenanceBusy?"Читаем показатели…":"Обновите показатели";
             row("ОЗУ устройства",waiting,SettingsGlyph.SETTINGS,null);
-            row("Память TV Home",waiting,SettingsGlyph.HOME,null);
+            row("Память DM Launcher",waiting,SettingsGlyph.HOME,null);
             row("Свободное место",waiting,SettingsGlyph.SETTINGS,null);
             row("Собственный кэш",waiting,SettingsGlyph.PICTURE,null);
         }
         row("Обновить показатели",maintenanceStatus,SettingsGlyph.SETTINGS,()->requestPerformance(false));
-        row("Очистить кэш TV Home","Изображения и временные файлы; обои и настройки сохранятся",SettingsGlyph.PICTURE,()->requestPerformance(true));
+        row("Очистить кэш DM Launcher","Изображения и временные файлы; обои и настройки сохранятся",SettingsGlyph.PICTURE,()->requestPerformance(true));
         row("Приложения телевизора","Закрытие и удаление — в системных настройках Android",SettingsGlyph.APPS,()->system(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS));
         row("Память телевизора","Управление местом в системных настройках",SettingsGlyph.SETTINGS,()->system(Settings.ACTION_INTERNAL_STORAGE_SETTINGS));
     }

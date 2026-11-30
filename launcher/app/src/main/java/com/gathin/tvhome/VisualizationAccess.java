@@ -42,10 +42,10 @@ final class VisualizationAccess {
             try{
                 activity.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.parse("package:"+activity.getPackageName())));
-                Toast.makeText(activity,"Разрешите TV Home доступ к микрофону для визуализации звука",Toast.LENGTH_LONG).show();
+                Toast.makeText(activity,"Разрешите DM Launcher доступ к микрофону для визуализации звука",Toast.LENGTH_LONG).show();
                 return;
             }catch(RuntimeException unavailable){
-                Toast.makeText(activity,"Разрешение можно включить в системных настройках TV Home",Toast.LENGTH_LONG).show();return;
+                Toast.makeText(activity,"Разрешение можно включить в системных настройках DM Launcher",Toast.LENGTH_LONG).show();return;
             }
         }
         activity.requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},REQUEST);

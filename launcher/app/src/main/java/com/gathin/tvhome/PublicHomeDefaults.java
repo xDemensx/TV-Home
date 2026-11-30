@@ -17,7 +17,7 @@ final class PublicHomeDefaults {
     static String summary(Context context) {
         ResolveInfo resolved = actual(context);
         if (resolved == null || resolved.activityInfo == null) return "Выбрать в настройках Android";
-        if (context.getPackageName().equals(resolved.activityInfo.packageName)) return "TV Home выбран";
+        if (context.getPackageName().equals(resolved.activityInfo.packageName)) return "DM Launcher выбран";
         CharSequence label = resolved.loadLabel(context.getPackageManager());
         return "Сейчас: " + (label == null ? resolved.activityInfo.packageName : label);
     }
@@ -33,6 +33,6 @@ final class PublicHomeDefaults {
                 requested = roles != null && roles.isRoleHeld(RoleManager.ROLE_HOME);
             } catch (RuntimeException unavailable) { }
         }
-        return requested ? "Android сохранил выбор TV Home, но эта прошивка продолжает открывать штатный экран кнопкой «Домой». TV Home доступен из списка приложений. Штатный лаунчер автоматически не отключается." : "";
+        return requested ? "Android сохранил выбор DM Launcher, но эта прошивка продолжает открывать штатный экран кнопкой «Домой». DM Launcher доступен из списка приложений. Штатный лаунчер автоматически не отключается." : "";
     }
 }
