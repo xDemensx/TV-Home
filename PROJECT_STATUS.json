@@ -17,14 +17,14 @@
   },
   "signer_certificate_sha256": "09b135d967dfcb508ee835be592fea003ddc32d4d9a430e0bb90a4fa2a94d343",
   "build": "PASS",
-  "status": "publication_prepared",
+  "status": "public_beta07_published",
   "working_name": "TV Home",
   "test_date": "2026-11-30",
-  "public_release_published": false,
+  "public_release_published": true,
   "github_publication_authorized": true,
-  "latest_published_version": "0.1.0-beta03",
+  "latest_published_version": "0.1.0-beta07",
   "public_repository": "https://github.com/xDemensx/TV-Home",
-  "latest_public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta03",
+  "latest_public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta07",
   "physical_TV_install": true,
   "agent_physical_TV_install": true,
   "physical_device_connected_now": false,
@@ -100,7 +100,8 @@
     "in_app_update_cycle_for_beta07_tested": false,
     "last_recorded_physical_install_version": "0.1.0-beta07",
     "beta06_to_beta07_ADB_replace_verified": true,
-    "preferences_and_wallpaper_files_survived_upgrade_and_cold_start": true
+    "preferences_and_wallpaper_files_survived_upgrade_and_cold_start": true,
+    "beta03_policy_selects_published_beta07_with_verified_digest": true
   },
   "previous_local_trial": {
     "version": "0.1.0-beta06",
@@ -364,7 +365,7 @@
     ]
   },
   "known_limitations": [
-    "The owner authorized the combined beta07 public release; publication is being prepared. Beta04–beta06 remain historical local stages.",
+    "Beta07 is published as a public prerelease. Beta04–beta06 remain local historical stages whose changes are included in beta07.",
     "Physical checks cover this Xiaomi, its current two completed wallpaper-cache files and setup/wallpaper UI. They do not certify all firmware.",
     "The full previous music, weather, network and resource benchmark suite was not repeated for beta07; the economy-mode/cache stress checks remain recorded under beta06."
   ],
@@ -443,5 +444,24 @@
     "size": "1920x1080",
     "density": 320,
     "personal_device_data_used": false
+  },
+  "publication": {
+    "release_id": 463143583,
+    "tag": "v0.1.0-beta07",
+    "published_at": "2026-11-30T09:26:47Z",
+    "draft": false,
+    "prerelease": true,
+    "source_commit": "7918242d90031b5173df60425150758065e784bc",
+    "source_files": 405,
+    "source_archive_matches_tag_tree": true,
+    "all_five_asset_sha256_and_anonymous_downloads_verified": true,
+    "asset_sha256": {
+      "RELEASE.txt": "7b8bd6f9f8b12eb3bc2bf4d8e9534d8ae95e65c949bf34fd5619dbd542b47f5c",
+      "SHA256SUMS.txt": "6903147800497dca235792b593c3cd83cd8d8a64a771424b74e6fe2602a3a7dc",
+      "TVHome-0.1.0-beta07-screenshots.zip": "5305c6669a0a64a0fb5d85b0a5146c2d9edc5831c0bf1b9e7e55cf78659dc83d",
+      "TVHome-0.1.0-beta07-source.zip": "48052f5cd4a0e3b5935ed64b9e0a6af9c011e447d38800c1c516f558cecdc102",
+      "TVHome-0.1.0-beta07.apk": "796a878919d9d56ce0dc72071f229d3fd8efe1ae1147dbb2441b789c1e965d55"
+    },
+    "source_snapshot_note": "The release source archive is the frozen source-commit snapshot; publication verification metadata is recorded in a later documentation-only commit."
   }
 }
