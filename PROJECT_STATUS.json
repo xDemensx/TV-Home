@@ -17,14 +17,14 @@
   },
   "signer_certificate_sha256": "09b135d967dfcb508ee835be592fea003ddc32d4d9a430e0bb90a4fa2a94d343",
   "build": "PASS",
-  "status": "local_physical_device_tested_ready_for_publication",
+  "status": "published_prerelease",
   "working_name": "TV Home",
   "test_date": "2026-11-30",
-  "public_release_published": false,
+  "public_release_published": true,
   "github_publication_authorized": true,
-  "latest_published_version": "0.1.0-beta08",
+  "latest_published_version": "0.1.0-beta09",
   "public_repository": "https://github.com/xDemensx/TV-Home",
-  "latest_public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta08",
+  "latest_public_release_url": "https://github.com/xDemensx/TV-Home/releases/tag/v0.1.0-beta09",
   "physical_TV_install": true,
   "agent_physical_TV_install": true,
   "physical_device_connected_now": false,
@@ -365,7 +365,6 @@
     ]
   },
   "known_limitations": [
-    "Beta09 is installed and targeted-tested on the authorized Xiaomi, but is not yet published. The latest public release remains beta08 until publication completes.",
     "Native beta09 checks cover the About/root Settings menu and preservation through upgrade/cold restart on this Xiaomi. Prior full emulator/UI scenarios belong to beta08; no new beta09 emulator, full HDMI/media/weather/load or long-running resource regression was run.",
     "The updates screen opened from root Settings and back focus was preserved; the GitHub check outcome was not asserted by this fixture. No APK download or in-app update installation cycle was started in beta09; the signed APK was installed through user-authorized ADB replace."
   ],
@@ -594,5 +593,30 @@
     "adb_disconnected_and_private_server_stopped": true,
     "actual_home_component": "org.tvhome.launcher/com.gathin.tvhome.TclHomeActivity",
     "home_resolution_fingerprint_unchanged": true
+  },
+  "publication": {
+    "status": "PASS",
+    "release_id": 463215050,
+    "tag": "v0.1.0-beta09",
+    "published_at": "2026-11-30T10:32:18Z",
+    "draft": false,
+    "prerelease": true,
+    "asset_count": 4,
+    "asset_sha256": {
+      "RELEASE.txt": "2c6c5f040a4ab5fa6e7f0f8c0b27df4b90e25d316df6ab15af6348c2deee2a39",
+      "SHA256SUMS.txt": "0e9e63b422567fb241986c1e8bf3891106567f9aadaf4b5b3a2bb1cdeb774c01",
+      "TVHome-0.1.0-beta09-source.zip": "0a2ac286c3ed5e6b1401da7f1e23288e467d7284de0b32615b1a4a0ff4403f35",
+      "TVHome-0.1.0-beta09.apk": "52c79bebd262ee9720c829b50924ad1424ae12666d7895d225d205a591e8cccc"
+    },
+    "all_four_asset_sha256_and_anonymous_downloads_verified": true,
+    "update_policy_beta08_selects_beta09_with_verified_digest": true,
+    "update_policy_beta09_has_no_newer_release": true,
+    "physical_in_app_OTA_install_tested": false,
+    "source_commit": "90ed54c6e072991035172d2fa0b068d2e2f57a7d",
+    "tree": "3a0ea92ecbfac868f3b5f5450c1c8ef6df327b7b",
+    "source_files": 409,
+    "source_archive_matches_tag_tree": true,
+    "source_tag_commit_verified": true,
+    "source_snapshot_note": "The release source archive is the frozen source-commit snapshot; publication verification metadata is recorded afterward in a documentation-only commit."
   }
 }
