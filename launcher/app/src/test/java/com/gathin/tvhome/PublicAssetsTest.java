@@ -44,7 +44,7 @@ public class PublicAssetsTest {
         String manifest=new String(Files.readAllBytes(a.resolve("icon-packs/manifest.json")),java.nio.charset.StandardCharsets.UTF_8);
         assertFalse(manifest.contains("\"delta\""));assertTrue(manifest.contains("\"lawnicons\""));
         assertTrue(Files.isRegularFile(a.resolve("licenses/PROJECT-MIT.txt")));
-        assertTrue(new String(Files.readAllBytes(a.resolve("THIRD-PARTY-NOTICES.txt")),java.nio.charset.StandardCharsets.UTF_8).contains("TVHomeComfort"));
+        assertTrue(new String(Files.readAllBytes(a.resolve("THIRD-PARTY-NOTICES.txt")),java.nio.charset.StandardCharsets.UTF_8).contains("DMLauncherComfort"));
     }
     @Test public void modifiedReservedFontUsesItsNewFamilyAndValidSfntChecksum() throws Exception {
         byte[] data=Files.readAllBytes(assets().resolve("../res/font/tcl_comfortaa.ttf").normalize());
@@ -55,8 +55,8 @@ public class PublicAssetsTest {
             int p=offset+6+i*12,platform=b.getShort(p)&65535,id=b.getShort(p+6)&65535,length=b.getShort(p+8)&65535,at=b.getShort(p+10)&65535;
             if(platform!=3&&platform!=0)continue;
             String value=new String(data,offset+strings+at,length,StandardCharsets.UTF_16BE);
-            if(id==1){assertEquals("TVHomeComfort",value);family=true;}
-            if(id==6){assertEquals("TVHomeComfort-Regular",value);postscript=true;}
+            if(id==1){assertEquals("DMLauncherComfort",value);family=true;}
+            if(id==6){assertEquals("DMLauncherComfort-Regular",value);postscript=true;}
         }
         assertTrue(family&&postscript);long checksum=0;
         for(int i=0;i<data.length;i+=4){long word=0;for(int j=0;j<4;j++)word=(word<<8)|(i+j<data.length?data[i+j]&255:0);checksum=(checksum+word)&0xffffffffL;}

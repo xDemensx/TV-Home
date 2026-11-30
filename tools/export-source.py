@@ -11,6 +11,7 @@ match = re.search(r"versionName\s+['\"]([0-9A-Za-z][0-9A-Za-z._-]*)['\"]", build
 if not match:
     raise SystemExit("Cannot determine a safe versionName from launcher/app/build.gradle")
 output = root / "dist" / ("DM-Launcher-" + match.group(1) + "-source.zip")
+source_root = "DM-Launcher-" + match.group(1)
 excluded_dirs = {".git", ".gradle", "build", "dist", "__pycache__",
                  ".idea", ".vscode", ".agents", ".codex", ".aws", ".ssh",
                  ".android", "captures", "backups", "signing", "secrets", "credentials"}
@@ -33,12 +34,12 @@ files = sorted(path for path in root.rglob("*") if included(path))
 output.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
     for path in files:
-        archive.write(path, root.name + "/" + path.relative_to(root).as_posix())
+        archive.write(path, source_root + "/" + path.relative_to(root).as_posix())
 with zipfile.ZipFile(output) as archive:
     if archive.testzip() is not None:
         raise SystemExit("Archive integrity check failed")
     for path in files:
-        if archive.read(root.name + "/" + path.relative_to(root).as_posix()) != path.read_bytes():
+        if archive.read(source_root + "/" + path.relative_to(root).as_posix()) != path.read_bytes():
             raise SystemExit("Source changed during export: " + str(path.relative_to(root)))
 print(output)
 print("files:", len(files), "bytes:", output.stat().st_size)

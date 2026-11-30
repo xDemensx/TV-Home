@@ -44,7 +44,7 @@
         android:label="@string/public_app_name"
         android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/banner"
-        android:theme="@style/Theme.TvHome"
+        android:theme="@style/Theme.DMLauncher"
         android:allowBackup="false"
         android:localeConfig="@xml/locales_config">
 

@@ -140,7 +140,7 @@ final class WallpaperPlayer {
                 }
                 if (bitmap == null) {
                     files.remove(next);
-                    Log.w("TvHome.Wallpaper", "Skipping unreadable image: " + next.getName());
+                    Log.w("DMLauncher.Wallpaper", "Skipping unreadable image: " + next.getName());
                     update();
                     return;
                 }

@@ -79,7 +79,7 @@ final class LiveWallpapers {
             }
         } catch (Exception failure) {
             // The public beta has an authoritative empty video catalog and no implicit scene fallback.
-            Log.w("TVHomeCatalog", "Video catalog unavailable", failure);
+            Log.w("DMLauncherCatalog", "Video catalog unavailable", failure);
             scenes.clear();
         }
         return new Catalog(scenes);

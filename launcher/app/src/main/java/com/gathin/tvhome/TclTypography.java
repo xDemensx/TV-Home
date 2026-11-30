@@ -3,7 +3,7 @@ import android.content.Context;import android.graphics.Typeface;import android.v
 /** Independent local font profiles; all bundled families include Cyrillic. */
 final class TclTypography {
     static final String[] KEYS={"system","condensed","serif","manrope","rubik","onest","montserrat","golostext","comfortaa","robotoslab","jetbrainsmono"};
-    static final String[] NAMES={"Roboto · системный","Roboto Condensed","Noto Serif · системный","Manrope","Rubik","Onest","Montserrat","Golos Text","TVHomeComfort","Roboto Slab","JetBrains Mono"};
+    static final String[] NAMES={"Roboto · системный","Roboto Condensed","Noto Serif · системный","Manrope","Rubik","Onest","Montserrat","Golos Text","DM Launcher Comfort","Roboto Slab","JetBrains Mono"};
     private static final Map<String,Typeface> CACHE=new HashMap<>();
     private static final WeakHashMap<TextView,Integer> WEIGHTS=new WeakHashMap<>();
     static String label(String key){for(int i=0;i<KEYS.length;i++)if(KEYS[i].equals(key))return NAMES[i];return NAMES[0];}

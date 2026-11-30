@@ -31,7 +31,7 @@ final class Weather {
     private static final String KEY_CODE = "code";
     private static final String KEY_AT = "at";
     private static final int TIMEOUT_MS = 6000;
-    private static final String USER_AGENT = "TVHome/preview (Android TV launcher)";
+    private static final String USER_AGENT = "DM-Launcher (Android TV launcher)";
     private static final int MAX_RESPONSE_BYTES = 256 * 1024;
 
     private Weather() {

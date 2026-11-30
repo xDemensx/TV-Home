@@ -18,7 +18,7 @@ import android.view.ViewGroup;
  * the frost cheap enough for a 1 GB TV.
  */
 final class Glass {
-    private static final String TAG = "TvHome.Glass";
+    private static final String TAG = "DMLauncher.Glass";
     /** Screen pixels per backdrop pixel; 6 gives a 320x180 frost on a 1080p screen. */
     static final int RATIO = 6;
     private static Bitmap backdrop;

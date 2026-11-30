@@ -46,7 +46,7 @@ final class AppUpdates {
                         JSONObject item=list.optJSONObject(n);if(item==null||!"uploaded".equals(item.optString("state")))continue;
                         assets.add(new UpdatePolicy.Asset(item.optString("name",""),item.optString("browser_download_url",""),item.optString("digest",""),item.optLong("size",0)));
                     }
-                    releases.add(new UpdatePolicy.Release(tag,value.optBoolean("draft"),value.optBoolean("prerelease"),assets));
+                    releases.add(new UpdatePolicy.Release(tag,value.optBoolean("draft"),value.optBoolean("prerelease"),assets,value.isNull("body")?"":value.optString("body","")));
                 }
                 UpdatePolicy.Release found=UpdatePolicy.newest(releases,BuildConfig.VERSION_NAME);
                 String result=found==null?(releases.isEmpty()?(values.length()==0?"В репозитории пока нет опубликованных выпусков DM Launcher.":"Не удалось определить версию выпуска. Проверьте страницу проекта."):"Установлена актуальная версия. Новых обновлений нет.")

@@ -54,8 +54,8 @@ final class Cards {
     static final String CATEGORY = "com.gathin.tvhome.category.DOCK_CARD";
     static final String META_DATA = "com.gathin.tvhome.card";
     static final int SPEC_SUPPORTED = 1;
-    /** logcat tag for every rejection: `logcat -s TvHomeCards`. */
-    static final String TAG = "TvHomeCards";
+    /** logcat tag for every rejection: `logcat -s DMLauncherCards`. */
+    static final String TAG = "DMLauncherCards";
 
     // Limits. Declared: cards read per resume. Shown: cards rendered as tiles. Records: decisions remembered.
     static final int MAX_DECLARED = 32;

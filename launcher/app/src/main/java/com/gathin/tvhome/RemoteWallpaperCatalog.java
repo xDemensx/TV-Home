@@ -51,7 +51,7 @@ final class RemoteWallpaperCatalog {
     static HttpURLConnection connect(String address) throws IOException {
         for(int redirect=0;redirect<4;redirect++){
             if(!GitHubWallpaperSource.trustedNetworkUrl(address))throw new IOException("Неподдерживаемый адрес GitHub");
-            HttpURLConnection c=(HttpURLConnection)new URL(address).openConnection();c.setConnectTimeout(8000);c.setReadTimeout(12000);c.setInstanceFollowRedirects(false);c.setRequestProperty("User-Agent","TVHome-public-beta");c.setRequestProperty("Accept-Encoding","identity");
+            HttpURLConnection c=(HttpURLConnection)new URL(address).openConnection();c.setConnectTimeout(8000);c.setReadTimeout(12000);c.setInstanceFollowRedirects(false);c.setRequestProperty("User-Agent","DM-Launcher/public-beta");c.setRequestProperty("Accept-Encoding","identity");
             if(new URL(address).getHost().equalsIgnoreCase("api.github.com")){c.setRequestProperty("Accept","application/vnd.github+json");c.setRequestProperty("X-GitHub-Api-Version","2026-03-10");}
             try{int code=c.getResponseCode();if(code>=300&&code<400){String location=c.getHeaderField("Location");c.disconnect();if(location==null)throw new IOException("Ошибка перенаправления");address=new URL(new URL(address),location).toString();continue;}
             if(code!=200){c.disconnect();throw new IOException(code==403||code==429?"Лимит GitHub: попробуйте позже":code==404?"Открытый репозиторий или ветка не найдены":"GitHub недоступен ("+code+")");}return c;}catch(IOException|RuntimeException failure){c.disconnect();throw failure;}

@@ -82,7 +82,7 @@ public final class LauncherFonts extends Application implements Application.Acti
 
     @Override public void onActivityPreCreated(Activity activity, Bundle state) {
         if ("android.service.dreams.DreamActivity".equals(activity.getClass().getName())) {
-            activity.setTheme(R.style.Theme_TvHome);
+            activity.setTheme(R.style.Theme_DMLauncher);
             activity.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
         }
     }

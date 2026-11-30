@@ -36,7 +36,7 @@ final class CityGeocoder {
             connection.setReadTimeout(6000);
             connection.setUseCaches(false);
             connection.setRequestProperty("Accept", "application/json");
-            connection.setRequestProperty("User-Agent", "TVHome/preview (Android TV launcher)");
+            connection.setRequestProperty("User-Agent", "DM-Launcher (Android TV launcher)");
             if (connection.getResponseCode() != HttpURLConnection.HTTP_OK)
                 throw new IOException("City search failed");
             int declared = connection.getContentLength();

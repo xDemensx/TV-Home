@@ -88,9 +88,9 @@ Onest: Onest Project Authors, SIL OFL1.1; see licenses/fonts/onest-OFL.txt.
 Montserrat: Montserrat.Git Project Authors, SIL OFL1.1.
 Golos Text: Golos Text Project Authors, SIL OFL1.1.
 JetBrains Mono: JetBrains Mono Project Authors, SIL OFL1.1.
-TVHomeComfort: modified Comfortaa subset; renamed identifying font records.
+DMLauncherComfort: modified Comfortaa subset; renamed identifying font records.
 Copyright2011TheComfortaaProjectAuthors, Reserved Font Name Comfortaa.
-The new family/PostScript names are TVHomeComfort/TVHomeComfort-Regular.
+The new family/PostScript names are DMLauncherComfort/DMLauncherComfort-Regular.
 Original copyright/OFL remain unchanged; no outline/shaping/axis changes by renaming.
 Roboto Slab: Apache-2.0, despite the historical robotoslab-OFL.txt filename.
 Full notices for all fonts: licenses/fonts/.

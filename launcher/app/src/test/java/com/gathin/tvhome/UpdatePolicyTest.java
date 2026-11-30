@@ -13,6 +13,21 @@ public class UpdatePolicyTest {
  @Test public void emptyAndCurrentListsHaveNoUpdate(){assertNull(UpdatePolicy.newest(Collections.emptyList(),"0.1.0-beta01"));assertNull(UpdatePolicy.newest(Arrays.asList(release("0.1.0-beta01",false,true),release("0.0.9",false,false)),"0.1.0-beta01"));}
  @Test public void prereleasesIncludedDraftsIgnoredAndApiOrderIrrelevant(){UpdatePolicy.Release beta=release("0.1.0-beta02",false,true);assertSame(beta,UpdatePolicy.newest(Arrays.asList(release("9.0.0",true,false),beta),"0.1.0-beta01"));UpdatePolicy.Release stable=release("0.2.0",false,false);assertSame(stable,UpdatePolicy.newest(Arrays.asList(stable,beta,release("0.1.0",false,false)),"0.1.0-beta01"));}
  @Test public void newestWithoutApkIsVisibleAsPending(){UpdatePolicy.Release r=new UpdatePolicy.Release("0.2.0",false,false,Collections.emptyList());assertSame(r,UpdatePolicy.newest(Arrays.asList(r,release("0.1.0-beta02",false,true)),"0.1.0-beta01"));assertNull(r.apk());}
+ @Test public void releaseNotesBelongToSelectedReleaseWithoutChangingSelectionOrApk(){
+  UpdatePolicy.Asset asset=apk("0.1.0-beta11","DM-Launcher-");
+  UpdatePolicy.Release next=new UpdatePolicy.Release("v0.1.0-beta11",false,true,Collections.singletonList(asset),"## Новое\n- **Погода**");
+  UpdatePolicy.Release older=new UpdatePolicy.Release("v0.1.0-beta10",false,true,Collections.singletonList(apk("0.1.0-beta10")),"Старые изменения");
+  UpdatePolicy.Release draft=new UpdatePolicy.Release("9.0.0",true,false,Collections.emptyList(),"Не опубликовано");
+  UpdatePolicy.Release selected=UpdatePolicy.newest(Arrays.asList(older,draft,next),"0.1.0-beta09");
+  assertSame(next,selected);assertSame(asset,selected.apk());assertEquals("Новое\n• Погода",selected.notes);
+  assertNull(UpdatePolicy.newest(Arrays.asList(older,next),"0.1.0-beta11"));
+ }
+ @Test public void oldReleaseConstructorAndMissingDescriptionsHaveEmptyNotes(){
+  assertEquals("",release("0.1.0-beta10",false,true).notes);
+  assertEquals("",new UpdatePolicy.Release("0.1.0-beta11",false,true,Collections.emptyList(),null).notes);
+  UpdatePolicy.Release pending=new UpdatePolicy.Release("0.1.0-beta11",false,true,Collections.emptyList(),"Исправления уже описаны");
+  assertNull(pending.apk());assertEquals("Исправления уже описаны",pending.notes);
+ }
  @Test public void requiresProjectApkNameDigestAndBoundedSize(){UpdatePolicy.Asset good=apk("0.1.0-beta02");assertTrue(good.usable("v0.1.0-beta02"));for(UpdatePolicy.Asset a:Arrays.asList(new UpdatePolicy.Asset("debug.apk",good.url,SHA,10),new UpdatePolicy.Asset(good.name,good.url,"",10),new UpdatePolicy.Asset(good.name,good.url,SHA,UpdatePolicy.MAX_APK+1),new UpdatePolicy.Asset(good.name,good.url,SHA,0)))assertFalse(a.usable("0.1.0-beta02"));for(String s:new String[]{"sha1:abc","sha256:abc",null,SHA+"x"})assertEquals("",UpdatePolicy.digest(s));}
  @Test public void acceptsBrandedApkAndKeepsLegacyOnlyReleasesUsable(){
   String tag="0.1.0-beta10";UpdatePolicy.Asset branded=apk(tag,"DM-Launcher-"),legacy=apk(tag);

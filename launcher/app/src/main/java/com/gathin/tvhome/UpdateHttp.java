@@ -21,7 +21,7 @@ final class UpdateHttp {
             HttpURLConnection c=connections.open(new URL(next));
             try {
                 c.setConnectTimeout(8000);c.setReadTimeout(15000);c.setInstanceFollowRedirects(false);c.setUseCaches(false);
-                c.setRequestProperty("User-Agent","TVHome updater");c.setRequestProperty("Accept-Encoding","identity");
+                c.setRequestProperty("User-Agent","DM-Launcher updater");c.setRequestProperty("Accept-Encoding","identity");
                 c.setRequestProperty("Accept",api?"application/vnd.github+json":"application/octet-stream");
                 if(api)c.setRequestProperty("X-GitHub-Api-Version","2022-11-28");
                 int code=c.getResponseCode();

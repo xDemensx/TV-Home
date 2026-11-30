@@ -18,7 +18,7 @@
     <string name="glass_classic">Классика</string>
     <string name="glass_theme">как в теме</string>
     <string name="glass_state">Стиль: %1$s</string>
-    <string name="app_name">Главный экран</string>
+    <string name="app_name">DM Launcher</string>
     <string name="inputs">Источники</string>
     <string name="wifi">Wi-Fi</string>
     <string name="settings">Настройки</string>
@@ -58,7 +58,7 @@
     <string name="vpn">VPN</string>
     <string name="vpn_off">VPN отключён</string>
     <string name="home_settings">Главный экран по умолчанию</string>
-    <string name="home_settings_help">Выберите исходный главный экран, чтобы перестать использовать CleanYourTV по умолчанию, или CleanYourTV, чтобы вернуться. Исходный экран должен быть включён, а телевизор должен поддерживать выбор главного экрана. Если он отключён, сначала запустите скрипт восстановления.</string>
+    <string name="home_settings_help">Выберите исходный главный экран, чтобы перестать использовать DM Launcher по умолчанию, или DM Launcher, чтобы вернуться. Исходный экран должен быть включён, а телевизор должен поддерживать выбор главного экрана. Если он отключён, сначала запустите скрипт восстановления.</string>
 
 
 

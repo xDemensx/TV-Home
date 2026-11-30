@@ -27,7 +27,7 @@ import java.util.Map;
  */
 final class Order {
 
-    private static final String TAG = "TvHome.Order";
+    private static final String TAG = "DMLauncher.Order";
     static final String FILE_NAME = "order.txt";
     private static final String MAGIC = "tvhome-order 1";
     private static final String DOCK = "dock ";

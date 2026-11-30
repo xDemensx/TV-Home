@@ -1,4 +1,4 @@
-"""Reproduce the identifying-name change in the public OFL font; no outlines are edited."""
+"""Reproduce the DMLauncherComfort identifying names; no outlines are edited."""
 import struct
 from pathlib import Path
 import sys
@@ -20,6 +20,15 @@ def rename(path):
     old = tables[b'name']
     format, records, string_offset = struct.unpack_from('>HHH', old)
     assert format == 0
+    # Read the source family instead of tying the migration to an earlier app brand.
+    # This accepts either the upstream font or a previously renamed public subset.
+    families = set()
+    for i in range(records):
+        platform, encoding, language, id, length, offset = struct.unpack_from('>HHHHHH', old, 6 + i * 12)
+        if id in {1, 16, 21}:
+            codec = 'utf-16-be' if platform in {0, 3} else 'mac_roman'
+            families.add(old[string_offset + offset:string_offset + offset + length].decode(codec))
+    assert families, 'No source family name found'
     entries = []; strings = bytearray(); changed = 0
     for i in range(records):
         platform, encoding, language, id, length, offset = struct.unpack_from('>HHHHHH', old, 6 + i * 12)
@@ -27,12 +36,14 @@ def rename(path):
         if id in {1, 3, 4, 6, 16, 17, 21, 22, 25}:
             codec = 'utf-16-be' if platform in {0, 3} else 'mac_roman'
             decoded = text.decode(codec)
-            replacement = decoded.replace('Comfortaa', 'TVHomeComfort')
+            replacement = decoded
+            for family in sorted(families, key=len, reverse=True):
+                replacement = replacement.replace(family, 'DMLauncherComfort')
             if replacement != decoded:
                 changed += 1; text = replacement.encode(codec)
         entries.append(struct.pack('>HHHHHH', platform, encoding, language, id, len(text), len(strings)))
         strings.extend(text)
-    assert changed > 0, 'No original identifying names found'
+    assert changed > 0, 'No identifying names required a change'
     tables[b'name'] = struct.pack('>HHH', 0, records, 6 + records * 12) + b''.join(entries) + strings
     head = bytearray(tables[b'head']); head[8:12] = b'\0\0\0\0'; tables[b'head'] = bytes(head)
     header = bytearray(data[:12]); entries = bytearray(); payload = bytearray(); offset = 12 + count * 16

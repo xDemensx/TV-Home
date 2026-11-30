@@ -39,10 +39,11 @@ final class UpdatePolicy {
         }
     }
     static final class Release {
-        final String tag;final boolean draft,prerelease;final List<Asset> assets;
-        Release(String tag,boolean draft,boolean prerelease,List<Asset> assets){this.tag=tag;this.draft=draft;this.prerelease=prerelease;this.assets=assets;}
+        final String tag,notes;final boolean draft,prerelease;final List<Asset> assets;
+        Release(String tag,boolean draft,boolean prerelease,List<Asset> assets){this(tag,draft,prerelease,assets,"");}
+        Release(String tag,boolean draft,boolean prerelease,List<Asset> assets,String rawBody){this.tag=tag;this.draft=draft;this.prerelease=prerelease;this.assets=assets;this.notes=ReleaseNotes.toPlainText(rawBody);}
         Asset apk(){
-            // Prefer the current brand; the identical TVHome alias serves older installed clients.
+            // Prefer the current brand; an identical compatibility alias serves older clients.
             for(Asset a:assets)if(a.name.startsWith("DM-Launcher-")&&a.usable(tag))return a;
             for(Asset a:assets)if(a.usable(tag))return a;
             return null;
